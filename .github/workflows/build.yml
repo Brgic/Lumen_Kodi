@@ -5,8 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency: kodi-repo
+
 permissions:
-  contents: write   # für das Release mit der ZIP
+  contents: write   # für Release und Kodi-Repository
 
 jobs:
   build:
@@ -37,3 +39,20 @@ jobs:
           name: Lumen Kodi ${{ env.VERSION }} (Build ${{ github.run_number }})
           make_latest: true
           files: skin.lumen.zip
+
+      # Kodi-Repository (Branch gh-pages): daraus holt Kodi die Updates automatisch
+      - name: Kodi-Repository aktualisieren
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin refs/heads/gh-pages >/dev/null; then
+            git fetch --depth 1 origin gh-pages
+            git worktree add -B gh-pages ../site FETCH_HEAD
+          else
+            git worktree add --orphan -b gh-pages ../site
+          fi
+          python3 tools/repo.py skin.lumen.zip ../site
+          cd ../site
+          git add -A
+          git diff --cached --quiet || git commit -m "Lumen ${VERSION}"
+          git push origin gh-pages

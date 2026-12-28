@@ -318,7 +318,7 @@ wr('Font.xml',s[:i]+new+'\n\t'+noto+rest)
 s=open(DST+'/addon.xml',encoding='utf-8').read()
 res=s[s.index('\t<extension point="xbmc.gui.skin"'):s.index('\t<extension point="xbmc.addon.metadata"')]
 open(DST+'/addon.xml','w',encoding='utf-8').write('''<?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="1.0.0" name="Lumen" provider-name="Brgic, phil65, Ichabod Fletchman">
+<addon id="skin.lumen" version="1.0.1" name="Lumen" provider-name="Brgic, phil65, Ichabod Fletchman">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 	</requires>

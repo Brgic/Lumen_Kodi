@@ -4,11 +4,15 @@ Ruhiger, dunkler Kodi-Skin im Stil von Lumen TV: Textkacheln, weisser Fokusrand,
 
 ![Vorschau](docs/vorschau.jpg)
 
-## Installieren
-1. Neueste ZIP laden: [skin.lumen.zip](https://github.com/Brgic/Lumen_Kodi/releases/latest/download/skin.lumen.zip) (nicht entpacken) und auf den TV kopieren.
-2. Kodi → Einstellungen → System → Addons → „Unbekannte Quellen“ einschalten.
-3. Einstellungen → Addons → „Aus ZIP-Datei installieren“ → Datei wählen.
-4. „Skin behalten?“ mit Ja bestätigen.
+## Installieren (mit automatischen Updates)
+1. Kodi → Einstellungen → System → Addons → „Unbekannte Quellen“ einschalten.
+2. Einstellungen → Dateimanager → „Quelle hinzufügen“ → `https://brgic.github.io/Lumen_Kodi/` eintragen, Name `Lumen`.
+3. Einstellungen → Addons → „Aus ZIP-Datei installieren“ → `Lumen` → `repository.lumen-1.0.0.zip`.
+4. „Aus Repository installieren“ → `Lumen Repository` → Oberfläche → Skin → `Lumen` → Installieren.
+
+**Skin schon per ZIP installiert?** Vor Schritt 4 unter Einstellungen → Benutzeroberfläche → Skin auf **Estuary** wechseln. Kodi stürzt sonst ab, weil es den aktiven Skin ersetzen will.
+
+Nur die ZIP, ohne Updates: [skin.lumen.zip](https://github.com/Brgic/Lumen_Kodi/releases/latest/download/skin.lumen.zip)
 
 ## Bedienung
 - **Kachelleiste:** links/rechts wählt den Bereich, OK öffnet ihn.
@@ -20,11 +24,12 @@ Ruhiger, dunkler Kodi-Skin im Stil von Lumen TV: Textkacheln, weisser Fokusrand,
 ## Aufbau
 - `skin.lumen/` – der Skin selbst, Texturen als einzelne PNGs
 - `tools/package.sh` – packt die ZIP; GitHub Actions macht das bei jedem Push auf `main` und legt ein Release an
+- `tools/repo.py` – baut daraus das Kodi-Repository im Branch `gh-pages` (GitHub Pages)
 - `tools/build.py`, `tools/textures.py` – damit wurde `skin.lumen/` aus Estuary erzeugt, z. B. für eine neue Kodi-Version:
   `python3 tools/build.py <xbmc>/addons/skin.estuary skin.lumen tools/lumen_mark.png`
   **Achtung:** Das überschreibt `skin.lumen/` komplett, Änderungen von Hand gehen dabei verloren.
 
-Neue Version: Nummer in `skin.lumen/addon.xml` erhöhen und pushen.
+Neue Version: Nummer in `skin.lumen/addon.xml` erhöhen und pushen. Kodi prüft einmal am Tag und installiert sie selbst.
 
 ## Noch nicht geprüft
 Getestet in Kodi 21.3 unter Linux. Android TV, Live-TV und Wetter mit echten Daten sind noch offen.
