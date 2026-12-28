@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.lumen" version="1.0.0" name="Lumen" provider-name="Brgic, phil65, Ichabod Fletchman">
+	<requires>
+		<import addon="xbmc.gui" version="5.17.0"/>
+	</requires>
+	<extension point="xbmc.gui.skin" debugging="false">
+		<res width="1920" height="1440" aspect="4:3" default="false" folder="xml" />
+		<res width="1920" height="1280" aspect="3:2" default="false" folder="xml" />
+		<res width="1920" height="1200" aspect="16:10" default="false" folder="xml" />
+		<res width="2040" height="1080" aspect="17:9" default="false" folder="xml" />
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+		<res width="2560" height="1080" aspect="21:9" default="false" folder="xml" />
+		<res width="2338" height="1080" aspect="19.5:9" default="false" folder="xml" />
+		<res width="2160" height="1080" aspect="18:9" default="false" folder="xml" />
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
+		<source>https://github.com/Brgic/Lumen_Kodi</source>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+		</assets>
+		<summary lang="en_GB">Lumen – calm, dark skin with one row of tiles</summary>
+		<summary lang="de_DE">Lumen – ruhiger, dunkler Skin mit einer Kachelleiste</summary>
+		<summary lang="hr_HR">Lumen – mirna, tamna presvlaka s jednim redom pločica</summary>
+		<description lang="en_GB">Kodi in the look of Lumen TV: dark tiles, white focus ring, warm light. Based on Estuary by phil65 and Ichabod Fletchman (Team Kodi).</description>
+		<description lang="de_DE">Kodi im Look von Lumen TV: dunkle Kacheln, weisser Fokusrand, warmes Licht. Basiert auf Estuary von phil65 und Ichabod Fletchman (Team Kodi).</description>
+		<description lang="hr_HR">Kodi u izgledu Lumen TV-a: tamne pločice, bijeli okvir fokusa, toplo svjetlo. Temelji se na Estuaryju autora phil65 i Ichabod Fletchman (Team Kodi).</description>
+	</extension>
+</addon>

@@ -1,0 +1,39 @@
+name: Skin packen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # für das Release mit der ZIP
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge installieren
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends kodi-tools-texturepacker libxml2-utils zip
+
+      - name: XML prüfen
+        run: xmllint --noout skin.lumen/addon.xml skin.lumen/xml/*.xml skin.lumen/colors/*.xml
+
+      - name: ZIP bauen
+        run: |
+          tools/package.sh
+          echo "VERSION=$(ls skin.lumen-*.zip | sed -E 's/skin.lumen-(.*)\.zip/\1/')" >> "$GITHUB_ENV"
+          cp skin.lumen-*.zip skin.lumen.zip
+
+      # Immer gleiche Adresse für die neueste Version:
+      # https://github.com/<owner>/<repo>/releases/latest/download/skin.lumen.zip
+      - name: Als Release veröffentlichen
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}-${{ github.run_number }}
+          name: Lumen Kodi ${{ env.VERSION }} (Build ${{ github.run_number }})
+          make_latest: true
+          files: skin.lumen.zip
