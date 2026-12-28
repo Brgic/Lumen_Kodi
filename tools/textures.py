@@ -21,7 +21,7 @@ def box(p,w,h,r,fill=None,a=1,ring=0,inset=0,ringa=.95):
 W=(255,255,255)
 box('lumen/tile.png',48,48,14,SURF,.88); box('lumen/tile-focus.png',48,48,14,FOC,1,4)
 box('lumen/pill.png',72,72,36,SURF,.88); box('lumen/pill-focus.png',72,72,36,FOC,1,3.5)
-box('lumen/dialog.png',64,64,24,W); box('lumen/bar.png',12,6,3,AMB)
+box('lumen/dialog.png',64,64,24,W); box('lumen/bar.png',12,6,3,W)
 s,x=new(64,48);rr(x,7.5,2.5,49,43,13);col(x,FOC);x.fill_preserve();x.set_source_rgba(1,1,1,.95);x.set_line_width(3);x.stroke();save(s,'lists/focus.png')
 box('lists/panel.png',40,40,0.01,DARK,.86)
 box('dialogs/dialog-bg-nobo.png',48,48,14,SURF,.88)
@@ -37,8 +37,8 @@ for n,w,h in(('mask-square',276,276),('mask-thumb',276,178)):
 s,x=new(250,100);rr(x,0,-40,250,140,12);x.clip();g=c.LinearGradient(0,0,0,100);g.add_color_stop_rgba(0,0,0,0,0);g.add_color_stop_rgba(1,0,0,0,.85);x.set_source(g);x.paint();save(s,'lumen/posterfade.png')
 # Schalter
 for n,on in(('on',1),('off',0)):
-    s,x=new(120,75);rr(x,28,21,62,33,16.5);col(x,AMB if on else W,1 if on else .22);x.fill()
-    x.arc(73.5 if on else 44.5,37.5,12.5,0,7);col(x,W,1 if on else .8);x.fill();save(s,f'buttons/radio-button-{n}.png')
+    s,x=new(120,75);rr(x,28,21,62,33,16.5);col(x,W,1 if on else .22);x.fill()
+    x.arc(73.5 if on else 44.5,37.5,12.5,0,7);col(x,DARK if on else W,1 if on else .8);x.fill();save(s,f'buttons/radio-button-{n}.png')
 s,x=new(28,28);x.arc(14,14,9,0,7);col(x,W);x.fill();save(s,'buttons/slider-nib.png')
 s,x=new(150,28);rr(x,0,11,150,6,3);col(x,W,.25);x.fill();save(s,'buttons/slider-back.png')
 # weiche Schatten (Kachelinneres bleibt frei)

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+	<color name="primary_background">FF0D0E11</color>
+	<color name="secondary_background">FF15161A</color>
+	<color name="dialog_tint">FF1A1D22</color>
+	<color name="background">FF0D0E11</color>
+	<color name="bg_image">FF909090</color>
+	<color name="bg_overlay">40FFFFFF</color>
+	<color name="black">FF000000</color>
+	<color name="white">FFF5F5F3</color>
+	<color name="soft">FFB9BCC3</color>
+	<color name="grey">FF9A9DA5</color>
+	<color name="blue">FF9DBBDD</color>
+	<color name="red">FFE0705A</color>
+	<color name="button_focus">FFF5D547</color>
+	<color name="button_alt_focus">80F5D547</color>
+	<color name="text_shadow">33000000</color>
+	<color name="border_alpha">60FFFFFF</color>
+	<color name="disabled">40FFFFFF</color>
+	<color name="selected">FFF5D547</color>
+	<color name="focus_tint">FFFFFFFF</color>
+	<color name="invalid">FFFF5A4A</color>
+</colors>

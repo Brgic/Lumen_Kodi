@@ -16,16 +16,17 @@ Nur die ZIP, ohne Updates: [skin.lumen.zip](https://github.com/Brgic/Lumen_Kodi/
 
 ## Bedienung
 - **Kachelleiste:** links/rechts wählt den Bereich, OK öffnet ihn.
-- **Pfeil hoch:** Suche, Einstellungen, Ausschalten; während der Wiedergabe auch „Läuft gerade“.
+- **Pfeil hoch:** Suche, Einstellungen, Ausschalten, Bearbeiten; während der Wiedergabe auch „Läuft gerade“.
 - **Pfeil runter:** Neues, Ungesehenes, Genres usw. Zurück führt wieder zu den Kacheln.
 - **Hintergrund:** Skin konfigurieren → 8 Verläufe oder ein eigenes Bild (wird abgedunkelt).
-- **Akzentfarbe:** Einstellungen → Benutzeroberfläche → Skin → Farben (Bernstein, weiss, eisblau, salbei).
+- **Menü bearbeiten:** Pfeil hoch → „Bearbeiten“. Kacheln verschieben, umbenennen, entfernen oder neue hinzufügen (Favorit, Addon, Ordner, Android-App), höchstens 20. Favoriten und Ordner zeigen ihren Inhalt als Reihe darunter. Den Knopf kann man in den Skin-Einstellungen ausblenden.
+- **Akzentfarbe:** Skin konfigurieren → Bildmaterial → 24 Farben, auf Wunsch auch für den Fokusrand.
 
 ## Aufbau
 - `skin.lumen/` – der Skin selbst, Texturen als einzelne PNGs
 - `tools/package.sh` – packt die ZIP; GitHub Actions macht das bei jedem Push auf `main` und legt ein Release an
 - `tools/repo.py` – baut daraus das Kodi-Repository im Branch `gh-pages` (GitHub Pages)
-- `tools/build.py`, `tools/textures.py` – damit wurde `skin.lumen/` aus Estuary erzeugt, z. B. für eine neue Kodi-Version:
+- `tools/build.py`, `tools/textures.py`, `tools/scripts/lumen.py` – damit wurde `skin.lumen/` aus Estuary erzeugt, z. B. für eine neue Kodi-Version:
   `python3 tools/build.py <xbmc>/addons/skin.estuary skin.lumen tools/lumen_mark.png`
   **Achtung:** Das überschreibt `skin.lumen/` komplett, Änderungen von Hand gehen dabei verloren.
 

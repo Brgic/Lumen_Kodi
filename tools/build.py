@@ -10,6 +10,7 @@ for f in glob.glob(DST+'/colors/*.xml'): os.remove(f)
 os.remove(DST+'/changelog.txt')
 subprocess.check_call([sys.executable,HERE+'/textures.py',DST])
 shutil.copy(MARK,DST+'/media/lumen/mark.png')
+shutil.copy(HERE+'/OFL.txt',DST+'/fonts/lumen_font_license.txt')
 X=DST+'/xml/'
 rd=lambda f:open(X+f,encoding='utf-8').read()
 def wr(f,s): open(X+f,'w',encoding='utf-8').write(s)
@@ -23,7 +24,7 @@ def fo(m):
     alt='button_alt_focus' in attr
     attr=re.sub(r'\s*colordiffuse="button_(alt_)?focus"','',attr)
     if tex in BORD: attr=re.sub(r'\s*border="[^"]*"','',attr)+f' border="{BORD[tex]}"'
-    if alt: attr+=' colordiffuse="80FFFFFF"'
+    attr+=' colordiffuse="80FFFFFF"' if alt else ' colordiffuse="focus_tint"'
     if tex=='colors/grey': tex='lumen/tile-focus'
     return f'<{tag}{attr}>{tex}.png<'
 for p in glob.glob(X+'*.xml'):
@@ -38,6 +39,8 @@ for p in glob.glob(X+'*.xml'):
     s=re.sub(r'<texture colordiffuse="dialog_tint">colors/white\.png','<texture colordiffuse="dialog_tint" border="26">lumen/dialog.png',s)
     s=re.sub(r'(<texture(?: [^>]*)?)>\$INFO\[ListItem\.Art\(poster\)\]',r'\1 diffuse="lumen/mask-poster.png">$INFO[ListItem.Art(poster)]',s) if f=='View_54_InfoWall.xml' else s
     wr(f,s)
+s=rd('Defaults.xml')
+s=re.sub(r'<(textureradioon(?:no)?focus)>',r'<\1 colordiffuse="button_focus">',s);wr('Defaults.xml',s)
 # ---------- gemeinsame Bausteine ----------
 s=rd('Includes.xml')
 a=s.index('\t<include name="ColoredBackgroundImages">');b=s.index('\t<include name="DefaultBackground">')
@@ -88,6 +91,8 @@ s=sub(s,'<height>100%</height>','<top>60</top>\n\t\t<height>950</height>');s=sub
 s=re.sub(r'(\n\t{4}<top>)(80|90|105|110|115|120)(</top>)',lambda m:m[1]+str(int(m[2])-60)+m[3],s);s=sub(s,'<onup>20000</onup>','<onup>9000</onup>');s=sub(s,'<ondown>20001</ondown>','<ondown>noop</ondown>')
 s=block(s,'CategoryLabel',lambda t:sub(sub(t,'<left>55</left>','<left>88</left>'),'<shadowcolor>','<font>font27</font>\n\t\t\t\t<textcolor>soft</textcolor>\n\t\t\t\t<shadowcolor>'))
 s=block(s,'WidgetListPoster',lambda t:sub(t,'<left>68</left>','<left>53</left>',0))
+V='Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating'
+s=block(s,'WidgetListPoster',lambda t:sub(sub(t,f'<visible>{V}</visible>','<visible>$PARAM[list_visible]</visible>'),'<param name="browse_mode">auto</param>',f'<param name="browse_mode">auto</param>\n\t\t<param name="list_visible">{V}</param>'))
 s=block(s,'WidgetListCommon',lambda t:sub(sub(t,'<onleft>9000</onleft>','<onleft>noop</onleft>'),'<onback>SetFocus($PARAM[list_id],0,absolute)</onback>','<onback>SetFocus(9000)</onback>'))
 s=block(s,'ImageWidget',lambda t:sub(sub(sub(t,'<top>0</top>\n\t\t\t\t\t<bottom>0</bottom>','<top>90</top>\n\t\t\t\t\t<height>380</height>'),'<left>50</left>','<left>300</left>'),'<right>50</right>','<right>328</right>'))
 wr('Includes_Home.xml',s)
@@ -125,7 +130,7 @@ def tile(foc):
     if foc: r+='''							<control type="image">
 								<width>250</width>
 								<height>140</height>
-								<texture border="18">lumen/tile-focus.png</texture>
+								<texture border="18" colordiffuse="focus_tint">lumen/tile-focus.png</texture>
 								<visible>Control.HasFocus(9000)</visible>
 								<animation effect="fade" time="160">VisibleChange</animation>
 							</control>
@@ -134,7 +139,7 @@ def tile(foc):
 								<top>116</top>
 								<width>36</width>
 								<height>5</height>
-								<texture border="3">lumen/bar.png</texture>
+								<texture border="3" colordiffuse="button_focus">lumen/bar.png</texture>
 							</control>
 '''
     r+=f'''							<control type="textbox">
@@ -173,7 +178,7 @@ new='''			<control type="group">
 					<onup>noop</onup>
 					<ondown>9000</ondown>
 					<usecontrolcoords>true</usecontrolcoords>
-'''+pill(803,'Fullscreen',31000,'Player.HasMedia + !Player.IsRemote')+pill(805,'ActivateWindow(playercontrols)',31000,'Player.HasMedia + Player.IsRemote + !Player.HasAudio')+pill(801,'ActivateWindow(1107)',137)+pill(802,'ActivateWindow(settings)',5)+pill(804,'ActivateWindow(shutdownmenu)',33060)+'''				</control>
+'''+pill(803,'Fullscreen',31000,'Player.HasMedia + !Player.IsRemote')+pill(805,'ActivateWindow(playercontrols)',31000,'Player.HasMedia + Player.IsRemote + !Player.HasAudio')+pill(801,'ActivateWindow(1107)',137)+pill(802,'ActivateWindow(settings)',5)+pill(804,'ActivateWindow(shutdownmenu)',33060)+pill(806,'RunScript(special://skin/scripts/lumen.py,edit)',31724,'!Skin.HasSetting(lumen_no_editpill)')+'''				</control>
 				<control type="list" id="9000">
 					<left>97</left>
 					<top>316</top>
@@ -216,6 +221,46 @@ s=s[:a]+'''				<top>48</top>
 					<label>Lumen</label>
 				</control>
 '''+s[b:]
+# Menü: Standard-Kacheln, solange nichts geändert wurde, sonst die 20 Plätze aus dem Editor
+RUN='RunScript(special://skin/scripts/lumen.py,'
+i=s.index('id="9000"');a=s.index('<content>',i);b=s.index('</content>',a)
+old=s[a:b].replace('<visible>','<visible>!Skin.HasSetting(lm.set) + ')
+clicks={m:re.findall(r'<onclick condition="([^"]*)">([^<]*)</onclick>',s[s.rindex('<item>',0,s.index(f'<property name="id">{m}<',a)):s.index(f'<property name="id">{m}<',a)]) for m in('movies','tvshows','weather')}
+slots=''
+for n in range(1,21):
+    S=lambda f:f'Skin.String(lm.{n}.{f})'
+    slots+=f"""<item>
+							<label>$INFO[{S('label')}]</label>
+"""
+    for m,c in clicks.items():
+        for cond,act in c: slots+=f"""							<onclick condition="String.IsEqual({S('id')},{m}) + {cond}">{act}</onclick>
+"""
+    slots+=f"""							<onclick condition="!String.IsEmpty({S('action')})">$INFO[{S('action')}]</onclick>
+							<property name="menu_id">$INFO[{S('menu')}]</property>
+							<property name="id">$INFO[{S('id')}]</property>
+							<property name="widget">$INFO[{S('widget')}]</property>
+							<property name="target">$INFO[{S('target')}]</property>
+							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty({S('id')}) + [!String.IsEqual({S('id')},disc) | System.HasMediaDVD] + [!String.IsEqual({S('id')},games) | System.GetBool(gamesgeneral.enable)]</visible>
+						</item>
+						"""
+s=s[:a]+old+slots+s[b:]
+s=sub(s,'				<control type="group" id="5000">',"""				<control type="group" id="18000">
+					<visible>String.IsEqual(Container(9000).ListItem.Property(id),own) + !String.IsEmpty(Container(9000).ListItem.Property(widget))</visible>
+					<control type="grouplist" id="18001">
+						<include>WidgetGroupListCommon</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(widget)]"/>
+							<param name="widget_header" value="$INFO[Container(9000).ListItem.Label]"/>
+							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(target)]"/>
+							<param name="list_id" value="18100"/>
+							<param name="list_visible" value="true"/>
+						</include>
+					</control>
+				</control>
+				<control type="group" id="5000">""")
+HIDE={'Movie':'movies','TVShow':'tvshows','Music':'music','MusicVideo':'musicvideos','TV':'livetv','Radio':'radio','Games':'games','Programs':'addons','Pictures':'pictures','Videos':'video','Fav':'favorites','Weather':'weather'}
+hide=lambda t:re.sub(r'Skin\.SetBool\(HomeMenuNo(\w+)Button\)',lambda m:f'{RUN}hide,{HIDE[m[1]]})',t)
+s=hide(s);wr('Includes.xml',hide(rd('Includes.xml')))
 s=sub(s,'\t\t<include>DefaultBackground</include>\n','''\t\t<include>DefaultBackground</include>
 		<control type="image">
 			<depth>DepthBackground</depth>
@@ -241,7 +286,7 @@ s=sub(s,'\t<include name="IconButton">','''	<include name="LumenPill">
 				<aligny>center</aligny>
 				<textoffsetx>44</textoffsetx>
 				<onclick>$PARAM[onclick]</onclick>
-				<texturefocus border="35">lumen/pill-focus.png</texturefocus>
+				<texturefocus border="35" colordiffuse="focus_tint">lumen/pill-focus.png</texturefocus>
 				<texturenofocus border="35">lumen/pill.png</texturenofocus>
 				<visible>$PARAM[visible]</visible>
 			</control>
@@ -275,6 +320,27 @@ s=s[:a]+'''				<control type="button" id="607">
 					<enable>!String.IsEmpty(Skin.String(lumen_image))</enable>
 				</control>
 '''+s[b:]
+btn=lambda i,l,on,l2='':f"""				<control type="button" id="{i}">
+					<label>$LOCALIZE[{l}]</label>
+					{l2 and '<label2>'+l2+'</label2>'}
+					<include>DefaultSettingButton</include>
+					<onclick>{on}</onclick>
+				</control>
+"""
+s=re.sub(r'\t{4}<control type="radiobutton" id="\d+">(?:(?!</control>).)*HomeMenuNo(?:(?!</control>).)*</control>\n','',s,flags=re.S)
+s=re.sub(r'\t*<enable>!Skin.HasSetting\(HomeMenuNo\w+\)</enable>\n','',s)
+for i,l in((6110,342),(627,342),(6120,20343),(626,20343),(6130,2),(625,2)):
+    k=s.index(f'id="{i}"');s=s[:k]+s[k:].replace('<label>- ',f'<label>$LOCALIZE[{l}]: ',1)
+k=s.index('\t\t\t\t<control type="radiobutton" id="621">')
+s=s[:k]+btn(6201,31720,RUN+'edit)')+"""				<control type="radiobutton" id="6202">
+					<label>$LOCALIZE[31725]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_no_editpill)</selected>
+					<onclick>Skin.ToggleSetting(lumen_no_editpill)</onclick>
+				</control>
+"""+s[k:]
+k=s.index('\t\t\t\t<control type="radiobutton" id="605">')
+s=s[:k]+btn(6051,31723,RUN+'color)','[COLOR button_focus]$LOCALIZE[31727][/COLOR]')+btn(6052,31726,RUN+'ring)')+s[k:]
 wr('SkinSettings.xml',s)
 s=rd('Variables.xml')
 a=s.index('\t<variable name="BackgroundOverlayTypeVar">');b=s.index('</variable>',a)
@@ -282,15 +348,28 @@ s=s[:a]+'\t<variable name="BackgroundOverlayTypeVar">\n'+''.join(f'\t\t<value co
 wr('Variables.xml',s)
 # ---------- Texte ----------
 T={31700:('Lumen background','Lumen-Hintergrund','Lumen pozadina'),31701:('Own background image','Eigenes Hintergrundbild','Vlastita slika pozadine'),31702:('Remove own image','Eigenes Bild entfernen','Ukloni vlastitu sliku'),
-31710:('Lumen',)*3,31711:('Midnight','Mitternacht','Ponoć'),31712:('Aurora','Polarlicht','Polarna svjetlost'),31713:('Dusk','Dämmerung','Sumrak'),31714:('Embers','Glut','Žar'),31715:('Forest','Wald','Šuma'),31716:('Graphite','Graphit','Grafit'),31717:('Black','Schwarz','Crna')}
+31710:('Lumen',)*3,31711:('Midnight','Mitternacht','Ponoć'),31712:('Aurora','Polarlicht','Polarna svjetlost'),31713:('Dusk','Dämmerung','Sumrak'),31714:('Embers','Glut','Žar'),31715:('Forest','Wald','Šuma'),31716:('Graphite','Graphit','Grafit'),31717:('Black','Schwarz','Crna'),
+31720:('Edit menu','Menü bearbeiten','Uredi izbornik'),31721:('Add tile','Kachel hinzufügen','Dodaj pločicu'),31722:('Restore default menu','Standardmenü wiederherstellen','Vrati zadani izbornik'),31723:('Accent colour','Akzentfarbe','Boja isticanja'),31724:('Edit','Bearbeiten','Uredi'),31725:('Show "Edit" on the home screen','„Bearbeiten“ auf der Startseite zeigen','Prikaži „Uredi“ na početnom zaslonu'),31726:('Focus frame: white / accent colour','Fokusrand: weiss / Akzentfarbe','Okvir fokusa: bijeli / boja isticanja'),31727:('Current','Aktuell','Trenutačno'),
+31730:('Move left','Nach links','Pomakni lijevo'),31731:('Move right','Nach rechts','Pomakni desno'),31732:('Rename','Umbenennen','Preimenuj'),31733:('Remove from menu','Aus dem Menü entfernen','Ukloni iz izbornika'),31734:('From favourites','Aus Favoriten','Iz favorita'),31735:('Add-on','Addon','Dodatak'),31736:('Folder','Ordner','Mapa'),31737:('Android app','Android-App','Android aplikacija'),31739:('Nothing found.','Nichts gefunden.','Ništa nije pronađeno.'),31740:('The menu holds up to %d tiles.','Ins Menü passen höchstens %d Kacheln.','U izbornik stane najviše %d pločica.'),31741:('Move to start','Ganz nach vorne','Na početak'),31742:('Move to end','Ganz nach hinten','Na kraj'),31743:('At least one tile has to stay.','Eine Kachel muss bleiben.','Jedna pločica mora ostati.'),31744:('Remove this tile?','Diese Kachel entfernen?','Ukloniti ovu pločicu?'),31745:('Your own order, names and tiles will be lost.','Deine Reihenfolge, Namen und eigenen Kacheln gehen dabei verloren.','Tvoj redoslijed, nazivi i vlastite pločice bit će izgubljeni.')}
+q=lambda t:t.replace('"','\\"')
 for n,l in enumerate(('en_gb','de_de','hr_hr')):
     with open(f'{DST}/language/resource.language.{l}/strings.po','a',encoding='utf-8') as o:
-        for k,v in T.items(): o.write(f'\nmsgctxt "#{k}"\nmsgid "{v[0]}"\nmsgstr "{"" if n==0 else v[n]}"\n')
+        for k,v in T.items(): o.write(f'\nmsgctxt "#{k}"\nmsgid "{q(v[0])}"\nmsgstr "{"" if n==0 else q(v[n])}"\n')
 # ---------- Farben ----------
-base={'primary_background':'FF0D0E11','secondary_background':'FF15161A','dialog_tint':'FF1A1D22','background':'FF0D0E11','bg_image':'FF909090','bg_overlay':'40FFFFFF','black':'FF000000','white':'FFF5F5F3','soft':'FFB9BCC3','grey':'FF9A9DA5','blue':'FF9DBBDD','red':'FFE0705A','button_focus':'FFF2A93B','button_alt_focus':'80F2A93B','text_shadow':'33000000','border_alpha':'60FFFFFF','disabled':'40FFFFFF','selected':'FFF2A93B','invalid':'FFFF5A4A'}
+base={'primary_background':'FF0D0E11','secondary_background':'FF15161A','dialog_tint':'FF1A1D22','background':'FF0D0E11','bg_image':'FF909090','bg_overlay':'40FFFFFF','black':'FF000000','white':'FFF5F5F3','soft':'FFB9BCC3','grey':'FF9A9DA5','blue':'FF9DBBDD','red':'FFE0705A','button_focus':'FFF2A93B','button_alt_focus':'80F2A93B','text_shadow':'33000000','border_alpha':'60FFFFFF','disabled':'40FFFFFF','selected':'FFF2A93B','focus_tint':'FFFFFFFF','invalid':'FFFF5A4A'}
 def colors(f,d): open(f'{DST}/colors/{f}.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<colors>\n'+''.join(f'\t<color name="{k}">{v}</color>\n' for k,v in d.items())+'</colors>\n')
 colors('defaults',base)
-for f,v in(('weiss','F5F5F3'),('eisblau','8FC3EA'),('salbei','9CC9A3')): colors(f,{**base,'button_focus':'FF'+v,'selected':'FF'+v,'button_alt_focus':'80'+v})
+ACC=[('bernstein','F2A93B'),('gelb','F5D547'),('gold','D4AF37'),('orange','F58235'),('koralle','FF7A66'),('rot','E5484D'),
+('kirsche','C2255C'),('pink','F06BB0'),('flieder','C9A7F5'),('violett','9B6DFF'),('indigo','6C7BFF'),('blau','3B8BFF'),
+('eisblau','8FC3EA'),('cyan','35C9E8'),('tuerkis','2EC4B6'),('mint','8FE3C0'),('gruen','4CC26A'),('limette','B5DB4C'),
+('salbei','9CC9A3'),('oliv','A3A35A'),('sand','D9C3A0'),('kupfer','C77B4F'),('silber','B8BEC9'),('weiss','F5F5F3')]
+for f,v in ACC:
+    d={**base,'button_focus':'FF'+v,'selected':'FF'+v,'button_alt_focus':'80'+v}
+    if f!='bernstein': colors(f,d)
+    colors(f+'-rand',{**d,'focus_tint':'FF'+v})
+os.makedirs(DST+'/scripts',exist_ok=True)
+t=open(HERE+'/scripts/lumen.py',encoding='utf-8').read()
+open(DST+'/scripts/lumen.py','w',encoding='utf-8').write(sub(t,'    #COLORS#\n',''.join(f"    ('{f}', '{v}'),\n" for f,v in ACC)))
 # ---------- Schrift: Roboto wie auf Android TV ----------
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -318,7 +397,7 @@ wr('Font.xml',s[:i]+new+'\n\t'+noto+rest)
 s=open(DST+'/addon.xml',encoding='utf-8').read()
 res=s[s.index('\t<extension point="xbmc.gui.skin"'):s.index('\t<extension point="xbmc.addon.metadata"')]
 open(DST+'/addon.xml','w',encoding='utf-8').write('''<?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="1.0.1" name="Lumen" provider-name="Brgic, phil65, Ichabod Fletchman">
+<addon id="skin.lumen" version="1.1.0" name="Lumen" provider-name="Brgic, phil65, Ichabod Fletchman">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 	</requires>

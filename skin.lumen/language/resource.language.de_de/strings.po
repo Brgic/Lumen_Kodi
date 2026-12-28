@@ -807,3 +807,95 @@ msgstr "Graphit"
 msgctxt "#31717"
 msgid "Black"
 msgstr "Schwarz"
+
+msgctxt "#31720"
+msgid "Edit menu"
+msgstr "Menü bearbeiten"
+
+msgctxt "#31721"
+msgid "Add tile"
+msgstr "Kachel hinzufügen"
+
+msgctxt "#31722"
+msgid "Restore default menu"
+msgstr "Standardmenü wiederherstellen"
+
+msgctxt "#31723"
+msgid "Accent colour"
+msgstr "Akzentfarbe"
+
+msgctxt "#31724"
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgctxt "#31725"
+msgid "Show \"Edit\" on the home screen"
+msgstr "„Bearbeiten“ auf der Startseite zeigen"
+
+msgctxt "#31726"
+msgid "Focus frame: white / accent colour"
+msgstr "Fokusrand: weiss / Akzentfarbe"
+
+msgctxt "#31727"
+msgid "Current"
+msgstr "Aktuell"
+
+msgctxt "#31730"
+msgid "Move left"
+msgstr "Nach links"
+
+msgctxt "#31731"
+msgid "Move right"
+msgstr "Nach rechts"
+
+msgctxt "#31732"
+msgid "Rename"
+msgstr "Umbenennen"
+
+msgctxt "#31733"
+msgid "Remove from menu"
+msgstr "Aus dem Menü entfernen"
+
+msgctxt "#31734"
+msgid "From favourites"
+msgstr "Aus Favoriten"
+
+msgctxt "#31735"
+msgid "Add-on"
+msgstr "Addon"
+
+msgctxt "#31736"
+msgid "Folder"
+msgstr "Ordner"
+
+msgctxt "#31737"
+msgid "Android app"
+msgstr "Android-App"
+
+msgctxt "#31739"
+msgid "Nothing found."
+msgstr "Nichts gefunden."
+
+msgctxt "#31740"
+msgid "The menu holds up to %d tiles."
+msgstr "Ins Menü passen höchstens %d Kacheln."
+
+msgctxt "#31741"
+msgid "Move to start"
+msgstr "Ganz nach vorne"
+
+msgctxt "#31742"
+msgid "Move to end"
+msgstr "Ganz nach hinten"
+
+msgctxt "#31743"
+msgid "At least one tile has to stay."
+msgstr "Eine Kachel muss bleiben."
+
+msgctxt "#31744"
+msgid "Remove this tile?"
+msgstr "Diese Kachel entfernen?"
+
+msgctxt "#31745"
+msgid "Your own order, names and tiles will be lost."
+msgstr "Deine Reihenfolge, Namen und eigenen Kacheln gehen dabei verloren."

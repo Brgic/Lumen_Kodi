@@ -7,7 +7,7 @@
 		<textureradiooffnofocus>$PARAM[texture]</textureradiooffnofocus>
 		<textureradioondisabled colordiffuse="disabled">$PARAM[texture]</textureradioondisabled>
 		<textureradiooffdisabled colordiffuse="disabled">$PARAM[texture]</textureradiooffdisabled>
-		<texturefocus>osd/fullscreen/buttons/button-fo.png</texturefocus>
+		<texturefocus colordiffuse="focus_tint">osd/fullscreen/buttons/button-fo.png</texturefocus>
 		<width>76</width>
 		<animation center="38,38" effect="zoom" end="100" reversible="false" start="95" time="480" tween="back">Focus</animation>
 		<height>76</height>
@@ -30,8 +30,8 @@
 				<textoffsetx>16</textoffsetx>
 				<aligny>center</aligny>
 				<font>font12</font>
-				<texturefocus border="22">lists/focus.png</texturefocus>
-				<alttexturefocus border="22">lists/focus.png</alttexturefocus>
+				<texturefocus border="22" colordiffuse="focus_tint">lists/focus.png</texturefocus>
+				<alttexturefocus border="22" colordiffuse="focus_tint">lists/focus.png</alttexturefocus>
 				<texturenofocus />
 				<alttexturenofocus />
 				<onclick>noop</onclick>
@@ -55,7 +55,7 @@
 			<aligny>center</aligny>
 			<invalidcolor>invalid</invalidcolor>
 			<selectedcolor>selected</selectedcolor>
-			<texturefocus border="22">lists/focus.png</texturefocus>
+			<texturefocus border="22" colordiffuse="focus_tint">lists/focus.png</texturefocus>
 			<texturenofocus />
 		</definition>
 	</include>
@@ -69,7 +69,7 @@
 			<aligny>center</aligny>
 			<invalidcolor>invalid</invalidcolor>
 			<selectedcolor>selected</selectedcolor>
-			<texturefocus border="22">lists/focus.png</texturefocus>
+			<texturefocus border="22" colordiffuse="focus_tint">lists/focus.png</texturefocus>
 			<texturenofocus colordiffuse="dialog_tint">colors/white.png</texturenofocus>
 		</definition>
 	</include>
@@ -85,11 +85,11 @@
 	</include>
 	<include name="SettingsItemCommon">
 		<texturenofocus border="34">buttons/dialogbutton-nofo.png</texturenofocus>
-		<texturefocus border="34">buttons/dialogbutton-fo.png</texturefocus>
+		<texturefocus border="34" colordiffuse="focus_tint">buttons/dialogbutton-fo.png</texturefocus>
 		<height>100</height>
 		<aligny>center</aligny>
 		<textoffsetx>40</textoffsetx>
-		<alttexturefocus border="34">buttons/dialogbutton-fo.png</alttexturefocus>
+		<alttexturefocus border="34" colordiffuse="focus_tint">buttons/dialogbutton-fo.png</alttexturefocus>
 		<alttexturenofocus border="34">buttons/dialogbutton-nofo.png</alttexturenofocus>
 	</include>
 	<include name="SettingsLabelCommon">
@@ -117,7 +117,7 @@
 				<onclick>$PARAM[onclick]</onclick>
 				<wrapmultiline>$PARAM[wrapmultiline]</wrapmultiline>
 				<align>center</align>
-				<texturefocus border="34">buttons/dialogbutton-fo.png</texturefocus>
+				<texturefocus border="34" colordiffuse="focus_tint">buttons/dialogbutton-fo.png</texturefocus>
 				<texturenofocus border="34">buttons/dialogbutton-nofo.png</texturenofocus>
 				<visible>$PARAM[visible]</visible>
 				<enable>$PARAM[enable]</enable>
@@ -144,9 +144,9 @@
 				<wrapmultiline>$PARAM[wrapmultiline]</wrapmultiline>
 				<align>center</align>
 				<aligny>center</aligny>
-				<texturefocus border="34">buttons/dialogbutton-fo.png</texturefocus>
+				<texturefocus border="34" colordiffuse="focus_tint">buttons/dialogbutton-fo.png</texturefocus>
 				<texturenofocus border="34">buttons/dialogbutton-nofo.png</texturenofocus>
-				<alttexturefocus border="34">buttons/dialogbutton-fo.png</alttexturefocus>
+				<alttexturefocus border="34" colordiffuse="focus_tint">buttons/dialogbutton-fo.png</alttexturefocus>
 				<alttexturenofocus border="34" colordiffuse="80FFFFFF">buttons/dialogbutton-fo.png</alttexturenofocus>
 				<usealttexture>$PARAM[usealttexture]</usealttexture>
 				<visible>$PARAM[visible]</visible>
@@ -158,7 +158,7 @@
 		<width>120</width>
 		<height>120</height>
 		<textoffsety>27</textoffsety>
-		<texturefocus>buttons/roundbutton-fo.png</texturefocus>
+		<texturefocus colordiffuse="focus_tint">buttons/roundbutton-fo.png</texturefocus>
 		<texturenofocus />
 		<align>center</align>
 		<aligny>top</aligny>
@@ -172,7 +172,7 @@
 				<height>110</height>
 				<align>left</align>
 				<aligny>top</aligny>
-				<texturefocus border="22">lists/focus.png</texturefocus>
+				<texturefocus border="22" colordiffuse="focus_tint">lists/focus.png</texturefocus>
 				<texturenofocus />
 				<textoffsetx>40</textoffsetx>
 				<textoffsety>35</textoffsety>
@@ -195,7 +195,7 @@
 				<aligny>center</aligny>
 				<textoffsetx>44</textoffsetx>
 				<onclick>$PARAM[onclick]</onclick>
-				<texturefocus border="35">lumen/pill-focus.png</texturefocus>
+				<texturefocus border="35" colordiffuse="focus_tint">lumen/pill-focus.png</texturefocus>
 				<texturenofocus border="35">lumen/pill.png</texturenofocus>
 				<visible>$PARAM[visible]</visible>
 			</control>
@@ -214,7 +214,7 @@
 				<onclick>$PARAM[onclick_2]</onclick>
 				<font></font>
 				<label>$PARAM[label]</label>
-				<texturefocus>buttons/roundbutton-fo.png</texturefocus>
+				<texturefocus colordiffuse="focus_tint">buttons/roundbutton-fo.png</texturefocus>
 				<texturenofocus />
 				<radioposx>40</radioposx>
 				<radioposy>0</radioposy>
@@ -239,7 +239,7 @@
 				<onclick>$PARAM[onclick]</onclick>
 				<font></font>
 				<label>$PARAM[label]</label>
-				<texturefocus>buttons/roundbutton-fo.png</texturefocus>
+				<texturefocus colordiffuse="focus_tint">buttons/roundbutton-fo.png</texturefocus>
 				<texturenofocus />
 				<radioposx>40</radioposx>
 				<radioposy>0</radioposy>
@@ -260,7 +260,7 @@
 			<height>142</height>
 			<align>center</align>
 			<aligny>top</aligny>
-			<texturefocus border="34">buttons/button-fo.png</texturefocus>
+			<texturefocus border="34" colordiffuse="focus_tint">buttons/button-fo.png</texturefocus>
 			<texturenofocus border="34">buttons/button-nofo.png</texturenofocus>
 			<textoffsetx>22</textoffsetx>
 			<textoffsety>78</textoffsety>
@@ -287,7 +287,7 @@
 				<height>142</height>
 				<align>center</align>
 				<aligny>top</aligny>
-				<texturefocus border="34">buttons/button-fo.png</texturefocus>
+				<texturefocus border="34" colordiffuse="focus_tint">buttons/button-fo.png</texturefocus>
 				<texturenofocus border="34">buttons/button-nofo.png</texturenofocus>
 				<textoffsetx>22</textoffsetx>
 				<textoffsety>78</textoffsety>
@@ -318,7 +318,7 @@
 				<height>142</height>
 				<align>center</align>
 				<aligny>top</aligny>
-				<texturefocus border="34">buttons/button-fo.png</texturefocus>
+				<texturefocus border="34" colordiffuse="focus_tint">buttons/button-fo.png</texturefocus>
 				<texturenofocus border="34">buttons/button-nofo.png</texturenofocus>
 				<textoffsetx>35</textoffsetx>
 				<textoffsety>78</textoffsety>
@@ -383,7 +383,7 @@
 				<top>0</top>
 				<width>600</width>
 				<height>70</height>
-				<texture border="22">lists/focus.png</texture>
+				<texture border="22" colordiffuse="focus_tint">lists/focus.png</texture>
 			</control>
 			<control type="label">
 				<left>0</left>

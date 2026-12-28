@@ -795,3 +795,95 @@ msgstr "Grafit"
 msgctxt "#31717"
 msgid "Black"
 msgstr "Crna"
+
+msgctxt "#31720"
+msgid "Edit menu"
+msgstr "Uredi izbornik"
+
+msgctxt "#31721"
+msgid "Add tile"
+msgstr "Dodaj pločicu"
+
+msgctxt "#31722"
+msgid "Restore default menu"
+msgstr "Vrati zadani izbornik"
+
+msgctxt "#31723"
+msgid "Accent colour"
+msgstr "Boja isticanja"
+
+msgctxt "#31724"
+msgid "Edit"
+msgstr "Uredi"
+
+msgctxt "#31725"
+msgid "Show \"Edit\" on the home screen"
+msgstr "Prikaži „Uredi“ na početnom zaslonu"
+
+msgctxt "#31726"
+msgid "Focus frame: white / accent colour"
+msgstr "Okvir fokusa: bijeli / boja isticanja"
+
+msgctxt "#31727"
+msgid "Current"
+msgstr "Trenutačno"
+
+msgctxt "#31730"
+msgid "Move left"
+msgstr "Pomakni lijevo"
+
+msgctxt "#31731"
+msgid "Move right"
+msgstr "Pomakni desno"
+
+msgctxt "#31732"
+msgid "Rename"
+msgstr "Preimenuj"
+
+msgctxt "#31733"
+msgid "Remove from menu"
+msgstr "Ukloni iz izbornika"
+
+msgctxt "#31734"
+msgid "From favourites"
+msgstr "Iz favorita"
+
+msgctxt "#31735"
+msgid "Add-on"
+msgstr "Dodatak"
+
+msgctxt "#31736"
+msgid "Folder"
+msgstr "Mapa"
+
+msgctxt "#31737"
+msgid "Android app"
+msgstr "Android aplikacija"
+
+msgctxt "#31739"
+msgid "Nothing found."
+msgstr "Ništa nije pronađeno."
+
+msgctxt "#31740"
+msgid "The menu holds up to %d tiles."
+msgstr "U izbornik stane najviše %d pločica."
+
+msgctxt "#31741"
+msgid "Move to start"
+msgstr "Na početak"
+
+msgctxt "#31742"
+msgid "Move to end"
+msgstr "Na kraj"
+
+msgctxt "#31743"
+msgid "At least one tile has to stay."
+msgstr "Jedna pločica mora ostati."
+
+msgctxt "#31744"
+msgid "Remove this tile?"
+msgstr "Ukloniti ovu pločicu?"
+
+msgctxt "#31745"
+msgid "Your own order, names and tiles will be lost."
+msgstr "Tvoj redoslijed, nazivi i vlastite pločice bit će izgubljeni."

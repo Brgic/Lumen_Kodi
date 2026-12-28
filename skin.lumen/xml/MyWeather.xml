@@ -100,7 +100,7 @@
 					<aligny>center</aligny>
 					<textoffsetx>40</textoffsetx>
 					<textoffsety>0</textoffsety>
-					<texturefocus border="34">buttons/button-fo.png</texturefocus>
+					<texturefocus border="34" colordiffuse="focus_tint">buttons/button-fo.png</texturefocus>
 					<texturenofocus />
 					<onup>20000</onup>
 					<ondown>15100</ondown>

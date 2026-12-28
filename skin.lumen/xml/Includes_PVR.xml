@@ -132,7 +132,7 @@
 					<top>0</top>
 					<right>0</right>
 					<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
-					<texture border="22">lists/focus.png</texture>
+					<texture border="22" colordiffuse="focus_tint">lists/focus.png</texture>
 					<visible>Control.HasFocus($PARAM[list_id])</visible>
 				</control>
 				<control type="progress">
@@ -226,7 +226,7 @@
 					<left>0</left>
 					<right>0</right>
 					<bottom>0</bottom>
-					<texture border="22">lists/focus.png</texture>
+					<texture border="22" colordiffuse="focus_tint">lists/focus.png</texture>
 					<visible>Control.HasFocus($PARAM[list_id])</visible>
 				</control>
 				<control type="image">
@@ -648,13 +648,13 @@
 						<left>2</left>
 						<width>54</width>
 						<height>54</height>
-						<texture border="22">lists/focus.png</texture>
+						<texture border="22" colordiffuse="focus_tint">lists/focus.png</texture>
 						<visible>Control.HasFocus($PARAM[control_id])</visible>
 					</control>
 					<control type="image" id="2">
 						<width>58</width>
 						<height>58</height>
-						<texture border="18">buttons/thumbnail_focused.png</texture>
+						<texture border="18" colordiffuse="focus_tint">buttons/thumbnail_focused.png</texture>
 					</control>
 					<control type="image" id="2">
 						<width>58</width>

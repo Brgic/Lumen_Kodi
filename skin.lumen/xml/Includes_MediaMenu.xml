@@ -8,9 +8,9 @@
 		<radioposx>370</radioposx>
 		<aligny>center</aligny>
 		<invalidcolor>invalid</invalidcolor>
-		<texturefocus border="22">lists/focus.png</texturefocus>
+		<texturefocus border="22" colordiffuse="focus_tint">lists/focus.png</texturefocus>
 		<texturenofocus />
-		<alttexturefocus border="22">lists/focus.png</alttexturefocus>
+		<alttexturefocus border="22" colordiffuse="focus_tint">lists/focus.png</alttexturefocus>
 		<alttexturenofocus></alttexturenofocus>
 	</include>
 	<include name="PVRQuickNavItemsCommon">
@@ -22,7 +22,7 @@
 				<align>center</align>
 				<aligny>center</aligny>
 				<font></font>
-				<texturefocus>buttons/roundbutton-fo.png</texturefocus>
+				<texturefocus colordiffuse="focus_tint">buttons/roundbutton-fo.png</texturefocus>
 				<texturenofocus />
 				<radioposx>26</radioposx>
 				<radioposy>0</radioposy>

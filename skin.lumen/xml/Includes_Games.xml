@@ -59,7 +59,7 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<font>font25_title</font>
-					<texturefocus border="22">lists/focus.png</texturefocus>
+					<texturefocus border="22" colordiffuse="focus_tint">lists/focus.png</texturefocus>
 					<texturenofocus />
 				</control>
 			</control>
@@ -116,7 +116,7 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<font>font27</font>
-					<texturefocus border="22">lists/focus.png</texturefocus>
+					<texturefocus border="22" colordiffuse="focus_tint">lists/focus.png</texturefocus>
 					<texturenofocus />
 				</control>
 				<control type="label" id="8">
@@ -270,7 +270,7 @@
 									<bottom>-20</bottom>
 									<left>-20</left>
 									<right>-20</right>
-									<texture border="34">buttons/dialogbutton-fo.png</texture>
+									<texture border="34" colordiffuse="focus_tint">buttons/dialogbutton-fo.png</texture>
 									<visible>Control.HasFocus(3)</visible>
 								</control>
 								<control type="label">
@@ -358,7 +358,7 @@
 						<textoffsetx>36</textoffsetx>
 						<align>left</align>
 						<aligny>center</aligny>
-						<texturefocus border="34">buttons/dialogbutton-fo.png</texturefocus>
+						<texturefocus border="34" colordiffuse="focus_tint">buttons/dialogbutton-fo.png</texturefocus>
 						<texturenofocus border="34">buttons/dialogbutton-nofo.png</texturenofocus>
 						<onclick>ActivateWindow(GamePorts)</onclick>
 					</control>
@@ -460,7 +460,7 @@
 								<bottom>-20</bottom>
 								<left>-20</left>
 								<right>-20</right>
-								<texture border="34">buttons/dialogbutton-fo.png</texture>
+								<texture border="34" colordiffuse="focus_tint">buttons/dialogbutton-fo.png</texture>
 								<visible>Control.HasFocus(7)</visible>
 							</control>
 							<include>AgentControllerList</include>

@@ -965,3 +965,95 @@ msgstr ""
 msgctxt "#31717"
 msgid "Black"
 msgstr ""
+
+msgctxt "#31720"
+msgid "Edit menu"
+msgstr ""
+
+msgctxt "#31721"
+msgid "Add tile"
+msgstr ""
+
+msgctxt "#31722"
+msgid "Restore default menu"
+msgstr ""
+
+msgctxt "#31723"
+msgid "Accent colour"
+msgstr ""
+
+msgctxt "#31724"
+msgid "Edit"
+msgstr ""
+
+msgctxt "#31725"
+msgid "Show \"Edit\" on the home screen"
+msgstr ""
+
+msgctxt "#31726"
+msgid "Focus frame: white / accent colour"
+msgstr ""
+
+msgctxt "#31727"
+msgid "Current"
+msgstr ""
+
+msgctxt "#31730"
+msgid "Move left"
+msgstr ""
+
+msgctxt "#31731"
+msgid "Move right"
+msgstr ""
+
+msgctxt "#31732"
+msgid "Rename"
+msgstr ""
+
+msgctxt "#31733"
+msgid "Remove from menu"
+msgstr ""
+
+msgctxt "#31734"
+msgid "From favourites"
+msgstr ""
+
+msgctxt "#31735"
+msgid "Add-on"
+msgstr ""
+
+msgctxt "#31736"
+msgid "Folder"
+msgstr ""
+
+msgctxt "#31737"
+msgid "Android app"
+msgstr ""
+
+msgctxt "#31739"
+msgid "Nothing found."
+msgstr ""
+
+msgctxt "#31740"
+msgid "The menu holds up to %d tiles."
+msgstr ""
+
+msgctxt "#31741"
+msgid "Move to start"
+msgstr ""
+
+msgctxt "#31742"
+msgid "Move to end"
+msgstr ""
+
+msgctxt "#31743"
+msgid "At least one tile has to stay."
+msgstr ""
+
+msgctxt "#31744"
+msgid "Remove this tile?"
+msgstr ""
+
+msgctxt "#31745"
+msgid "Your own order, names and tiles will be lost."
+msgstr ""

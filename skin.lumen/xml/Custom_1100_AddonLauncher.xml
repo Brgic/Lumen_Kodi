@@ -96,7 +96,7 @@
 							<left>0</left>
 							<right>0</right>
 							<bottom>0</bottom>
-							<texture border="22">lists/focus.png</texture>
+							<texture border="22" colordiffuse="focus_tint">lists/focus.png</texture>
 							<animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(9000)">Conditional</animation>
 						</control>
 						<control type="image">
@@ -239,7 +239,7 @@
 					<label/>
 					<textoffsetx>40</textoffsetx>
 					<textwidth>230</textwidth>
-					<texturefocus>buttons/roundbutton-fo.png</texturefocus>
+					<texturefocus colordiffuse="focus_tint">buttons/roundbutton-fo.png</texturefocus>
 					<texturenofocus />
 					<radioposx>39</radioposx>
 					<radioposy>0</radioposy>
@@ -261,7 +261,7 @@
 					<label/>
 					<textoffsetx>40</textoffsetx>
 					<textwidth>230</textwidth>
-					<texturefocus border="34">buttons/dialogbutton-fo.png</texturefocus>
+					<texturefocus border="34" colordiffuse="focus_tint">buttons/dialogbutton-fo.png</texturefocus>
 					<texturenofocus />
 					<radioposx>35</radioposx>
 					<radioposy>0</radioposy>
@@ -285,7 +285,7 @@
 					<label/>
 					<textoffsetx>40</textoffsetx>
 					<textwidth>230</textwidth>
-					<texturefocus>buttons/roundbutton-fo.png</texturefocus>
+					<texturefocus colordiffuse="focus_tint">buttons/roundbutton-fo.png</texturefocus>
 					<texturenofocus />
 					<radioposx>40</radioposx>
 					<radioposy>0</radioposy>

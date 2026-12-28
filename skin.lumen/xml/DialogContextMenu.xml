@@ -57,7 +57,7 @@
 			<width>450</width>
 			<height>65</height>
 			<align>center</align>
-			<texturefocus border="22">lists/focus.png</texturefocus>
+			<texturefocus border="22" colordiffuse="focus_tint">lists/focus.png</texturefocus>
 			<texturenofocus />
 		</control>
 	</controls>

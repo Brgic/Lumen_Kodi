@@ -110,7 +110,7 @@
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<font>font37</font>
-				<texturefocus border="22">lists/focus.png</texturefocus>
+				<texturefocus border="22" colordiffuse="focus_tint">lists/focus.png</texturefocus>
 				<texturenofocus />
 			</control>
 		</control>

@@ -60,7 +60,7 @@
 					<top>0</top>
 					<bottom>0</bottom>
 					<right>0</right>
-					<texture border="22">lists/focus.png</texture>
+					<texture border="22" colordiffuse="focus_tint">lists/focus.png</texture>
 					<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
 				</control>
 				<control type="label">

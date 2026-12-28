@@ -31,6 +31,7 @@
 	<include name="WidgetListPoster">
 		<param name="onclick_condition">false</param>
 		<param name="browse_mode">auto</param>
+		<param name="list_visible">Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</param>
 		<definition>
 			<include content="CategoryLabel">
 				<param name="label">$PARAM[widget_header]</param>
@@ -43,7 +44,7 @@
 			<control type="panel" id="$PARAM[list_id]">
 				<left>0</left>
 				<top>55</top>
-				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
+				<visible>$PARAM[list_visible]</visible>
 				<right>0</right>
 				<height>518</height>
 				<onclick condition="$PARAM[onclick_condition]">$PARAM[onclick_action]</onclick>
@@ -117,7 +118,7 @@
 							<textoffsetx>40</textoffsetx>
 							<onclick>$PARAM[button_onclick]</onclick>
 							<align>center</align>
-							<texturefocus border="34">buttons/dialogbutton-fo.png</texturefocus>
+							<texturefocus border="34" colordiffuse="focus_tint">buttons/dialogbutton-fo.png</texturefocus>
 							<texturenofocus border="34">buttons/dialogbutton-nofo.png</texturenofocus>
 							<visible>$PARAM[visible_1]</visible>
 						</control>
@@ -129,7 +130,7 @@
 							<onclick>$PARAM[button2_onclick]</onclick>
 							<onclick>SetFocus(9000)</onclick>
 							<align>center</align>
-							<texturefocus border="34">buttons/dialogbutton-fo.png</texturefocus>
+							<texturefocus border="34" colordiffuse="focus_tint">buttons/dialogbutton-fo.png</texturefocus>
 							<texturenofocus border="34">buttons/dialogbutton-nofo.png</texturenofocus>
 							<visible>$PARAM[visible_2]</visible>
 						</control>
@@ -141,7 +142,7 @@
 							<onclick>$PARAM[button3_onclick]</onclick>
 							<onclick>SetFocus(9000)</onclick>
 							<align>center</align>
-							<texturefocus border="34">buttons/dialogbutton-fo.png</texturefocus>
+							<texturefocus border="34" colordiffuse="focus_tint">buttons/dialogbutton-fo.png</texturefocus>
 							<texturenofocus border="34">buttons/dialogbutton-nofo.png</texturenofocus>
 							<visible>$PARAM[visible_3]</visible>
 						</control>
@@ -356,7 +357,7 @@
 						<control type="image">
 							<width>316</width>
 							<height>200</height>
-							<texture border="18">lumen/tile-focus.png</texture>
+							<texture border="18" colordiffuse="focus_tint">lumen/tile-focus.png</texture>
 							<bordersize>20</bordersize>
 							<include>Animation_FocusTextureFade</include>
 						</control>
@@ -543,7 +544,7 @@
 						<control type="image">
 							<width>319</width>
 							<height>340</height>
-							<texture border="18">lumen/tile-focus.png</texture>
+							<texture border="18" colordiffuse="focus_tint">lumen/tile-focus.png</texture>
 							<bordersize>20</bordersize>
 							<include>Animation_FocusTextureFade</include>
 						</control>
@@ -713,7 +714,7 @@
 							<top>20</top>
 							<width>254</width>
 							<height>280</height>
-							<texture border="18">lumen/tile-focus.png</texture>
+							<texture border="18" colordiffuse="focus_tint">lumen/tile-focus.png</texture>
 							<bordersize>20</bordersize>
 							<include>Animation_FocusTextureFade</include>
 						</control>
