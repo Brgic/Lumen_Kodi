@@ -20,7 +20,7 @@ Nur die ZIP, ohne Updates: [skin.lumen.zip](https://github.com/Brgic/Lumen_Kodi/
 - **Pfeil runter:** Neues, Ungesehenes, Genres usw. Zurück führt wieder zu den Kacheln.
 - **Hintergrund:** Skin konfigurieren → 8 Verläufe oder ein eigenes Bild (wird abgedunkelt).
 - **Menü bearbeiten:** Pfeil hoch → „Bearbeiten“. Kacheln verschieben, umbenennen, entfernen oder neue hinzufügen (Favorit, Addon, Ordner, Android-App), höchstens 20. Favoriten und Ordner zeigen ihren Inhalt als Reihe darunter. Den Knopf kann man in den Skin-Einstellungen ausblenden.
-- **Akzentfarbe:** Skin konfigurieren → Bildmaterial → 24 Farben, auf Wunsch auch für den Fokusrand.
+- **Akzentfarbe:** Skin konfigurieren → Artwork → 24 Farben, auf Wunsch auch für den Fokusrand.
 
 ## Aufbau
 - `skin.lumen/` – der Skin selbst, Texturen als einzelne PNGs
