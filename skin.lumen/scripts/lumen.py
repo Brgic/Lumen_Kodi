@@ -5,15 +5,19 @@ RunScript(special://skin/scripts/lumen.py,edit)        Editor
 RunScript(special://skin/scripts/lumen.py,hide,<id>)   Standardkachel entfernen
 RunScript(special://skin/scripts/lumen.py,color)       Akzentfarbe
 RunScript(special://skin/scripts/lumen.py,ring)        Fokusrand weiss/farbig
+RunScript(special://skin/scripts/lumen.py,reload,<min>) Widgets mit diesem Intervall neu laden
 
 Die Kacheln stehen in den Skin-Einstellungen (lm.1.id, lm.1.label, ...).
 Solange lm.set nicht gesetzt ist, zeigt der Skin sein Standardmenü.
 Eigene Widgets einer Kachel: lm.N.wset = 1 und lm.N.wK.label/.target sowie der
 Pfad in genau einem von lm.N.wK.poster/.wide/.square (die Darstellung).
+lm.N.wK.refresh = 10/30/60: der Skin hängt lm.N.wK.sep (&reload= oder ?reload=)
+und Window(Home).Property(lumen.r<min>) an den Pfad; ein Wecker ändert den Wert.
 Dann ist lm.N.menu = 19000 und die Standard-Reihen der Kachel sind aus.
 """
 import json
 import sys
+import time
 import xbmc
 import xbmcgui
 
@@ -21,6 +25,8 @@ SLOTS = 20
 WIDGETS = 5
 FIELDS = ('id', 'label', 'menu', 'action', 'widget', 'target')
 STYLES = ('poster', 'wide', 'square')
+REFRESH = ('', '10', '30', '60')
+TMDB = 'plugin.video.themoviedb.helper'
 OWN_ROWS = '19000'
 # id: (Text, Widget-Gruppe, Aktion, alter Ausblende-Schalter)
 BUILTIN = [
@@ -116,7 +122,8 @@ def load_widgets(n):
         for style in STYLES:
             path = get(w + style)
             if path:
-                out.append(dict(label=get(w + 'label'), target=get(w + 'target') or 'videos', path=path, style=style))
+                out.append(dict(label=get(w + 'label'), target=get(w + 'target') or 'videos', path=path, style=style,
+                                refresh=get(w + 'refresh')))
                 break
     return out
 
@@ -137,6 +144,7 @@ def load():
 
 
 def save(items):
+    reload_on = False
     for n in range(1, SLOTS + 1):
         t = items[n - 1] if n <= len(items) else {}
         ws = t.get('widgets') or []
@@ -151,7 +159,15 @@ def save(items):
             put(pre + 'target', w.get('target', ''))
             for style in STYLES:
                 put(pre + style, w.get('path', '') if w.get('style') == style else '')
+            r = w.get('refresh', '') if w.get('path', '').startswith('plugin://') else ''
+            put(pre + 'refresh', r)
+            put(pre + 'sep', ('&reload=' if '?' in w['path'] else '?reload=') if r else '')
+            reload_on = reload_on or bool(r)
         put('lm.%d.wset' % n, '1' if ws else '')
+    if reload_on != has('Skin.HasSetting(lm.reload)'):
+        xbmc.executebuiltin('Skin.ToggleSetting(lm.reload)')
+    if reload_on:
+        start_alarms()
     # Befehle laufen der Reihe nach; auf den letzten warten heisst: alles ist gespeichert
     xbmc.executebuiltin('Skin.SetBool(lm.set)', True)
 
@@ -287,10 +303,53 @@ LIBRARY = [  # Text, Pfad, Fenster, Darstellung
 ]
 
 
+TMDB_LISTS = [  # Text, info, tmdb_type
+    (31764, 'trending_week', 'movie'), (31765, 'popular', 'movie'), (31766, 'now_playing', 'movie'),
+    (31767, 'upcoming', 'movie'), (31768, 'top_rated', 'movie'), (31769, 'trending_week', 'tv'),
+    (31770, 'popular', 'tv'), (31771, 'airing_today', 'tv'), (31772, 'on_the_air', 'tv'), (31773, 'top_rated', 'tv'),
+]
+
+
+def from_tmdb():
+    if not has('System.HasAddon(%s)' % TMDB):
+        if not DLG.yesno(L(31778), L(31777)):
+            return None
+        xbmc.executebuiltin('InstallAddon(%s)' % TMDB, True)
+        for _ in range(60):   # die Installation läuft im Hintergrund weiter
+            if has('System.HasAddon(%s)' % TMDB):
+                break
+            xbmc.sleep(500)
+        else:
+            return None
+    e = pick(L(31778), [(L(a), (a, b, c)) for a, b, c in TMDB_LISTS])
+    if not e:
+        return None
+    path = 'plugin://%s/?info=%s&tmdb_type=%s' % (TMDB, e[1], e[2])
+    return dict(label=L(e[0]), path=path, target='videos', style='poster', refresh='60')
+
+
+def start_alarms():
+    for m in REFRESH[1:]:
+        name = 'lumen_r' + m
+        if not has('System.HasAlarm(%s)' % name):
+            xbmc.executebuiltin('AlarmClock(%s,"RunScript(special://skin/scripts/lumen.py,reload,%s)",%s,silent,loop)'
+                                % (name, m, m))
+
+
+def reload(m):
+    xbmcgui.Window(10000).setProperty('lumen.r' + m, str(int(time.time())))
+
+
+def refresh_name(r):
+    return L(31775) if not r else L(31776) % r
+
+
 def widget_source():
     """Quelle für ein Widget: dict(path, label, target, style) oder None."""
-    kind = pick(L(31748), [(L(31756) + ' …', 'addon'), (L(31758) + ' …', 'lib'),
+    kind = pick(L(31748), [(L(31756) + ' …', 'addon'), (L(31778) + ' …', 'tmdb'), (L(31758) + ' …', 'lib'),
                            (L(31734) + ' …', 'fav'), (L(31736) + ' …', 'folder')])
+    if kind == 'tmdb':
+        return from_tmdb()
     if kind == 'addon':
         e = browse_addon(False)
         if e:
@@ -331,7 +390,10 @@ def edit_widget(ws, k):
             acts.append((L(31749), 'up'))
         if k < len(ws) - 1:
             acts.append((L(31750), 'down'))
-        acts += [(L(31732), 'name'), ('%s: %s' % (L(31751), style_name(w['style'])), 'style'), (L(31755), 'del')]
+        acts += [(L(31732), 'name'), ('%s: %s' % (L(31751), style_name(w['style'])), 'style')]
+        if w['path'].startswith('plugin://'):
+            acts.append(('%s: %s' % (L(31774), refresh_name(w.get('refresh'))), 'refresh'))
+        acts.append((L(31755), 'del'))
         names = [a[1] for a in acts]
         n = DLG.select(w['label'], [a[0] for a in acts], preselect=names.index(last) if last in names else 0)
         if n < 0:
@@ -349,6 +411,10 @@ def edit_widget(ws, k):
             s = pick(L(31751), [(style_name(x), x) for x in STYLES])
             if s:
                 w['style'] = s
+        elif last == 'refresh':
+            r = pick(L(31774), [(refresh_name(x), x or 'off') for x in REFRESH])
+            if r:
+                w['refresh'] = '' if r == 'off' else r
         else:
             ws.pop(k)
             return max(0, min(k, len(ws) - 1))
@@ -378,7 +444,8 @@ def edit_widgets(items, pos):
             if not name:
                 continue
             w['label'] = name
-            ws.append(dict(label=w['label'], path=w['path'], target=w['target'], style=w['style']))
+            ws.append(dict(label=w['label'], path=w['path'], target=w['target'], style=w['style'],
+                           refresh=w.get('refresh', '')))
             k = edit_widget(ws, len(ws) - 1)
         else:
             del ws[:]
@@ -506,12 +573,20 @@ def color():
 
 
 def main():
+    args = sys.argv[1:] or ['edit']
+    if args[0] == 'reload':   # vom Wecker, darf neben dem Editor laufen
+        reload(args[1] if len(args) > 1 else '10')
+        return
+    if args[0] == 'alarms':
+        if has('Skin.HasSetting(lm.reload)'):
+            start_alarms()
+        return
     home = xbmcgui.Window(10000)
     if home.getProperty('lumen.busy'):   # nie zwei Editoren gleichzeitig
         return
     home.setProperty('lumen.busy', '1')
     try:
-        run(sys.argv[1:] or ['edit'])
+        run(args)
     finally:
         home.clearProperty('lumen.busy')
 

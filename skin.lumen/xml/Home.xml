@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
 	<defaultcontrol>9000</defaultcontrol>
+	<onload condition="Skin.HasSetting(lm.reload) + !System.HasAlarm(lumen_r10)">RunScript(special://skin/scripts/lumen.py,alarms)</onload>
 	<backgroundcolor>background</backgroundcolor>
 	<controls>
 		<include>DefaultBackground</include>
@@ -41,7 +42,7 @@
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Label]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(target)]"/>
 							<param name="list_id" value="18100"/>
-							<param name="list_visible" value="true"/>
+							<param name="force_visible" value="true"/>
 						</include>
 					</control>
 				</control>
@@ -50,109 +51,114 @@
 					<control type="grouplist" id="19001">
 						<include>WidgetGroupListCommon</include>
 						<include content="WidgetListPoster">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w1_poster)]"/>
+							<param name="content_path" value="$VAR[LumenW1Poster]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w1_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w1_target)]"/>
 							<param name="list_id" value="19101"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w1_poster))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w1_poster))"/>
 						</include>
 						<include content="WidgetListEpisodes">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w1_wide)]"/>
+							<param name="content_path" value="$VAR[LumenW1Wide]"/>
+							<param name="main_label" value="$INFO[ListItem.Label]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w1_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w1_target)]"/>
 							<param name="list_id" value="19102"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w1_wide))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w1_wide))"/>
 						</include>
 						<include content="WidgetListSquare">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w1_square)]"/>
+							<param name="content_path" value="$VAR[LumenW1Square]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w1_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w1_target)]"/>
 							<param name="list_id" value="19103"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w1_square))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w1_square))"/>
 						</include>
 						<include content="WidgetListPoster">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w2_poster)]"/>
+							<param name="content_path" value="$VAR[LumenW2Poster]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w2_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w2_target)]"/>
 							<param name="list_id" value="19201"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w2_poster))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w2_poster))"/>
 						</include>
 						<include content="WidgetListEpisodes">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w2_wide)]"/>
+							<param name="content_path" value="$VAR[LumenW2Wide]"/>
+							<param name="main_label" value="$INFO[ListItem.Label]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w2_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w2_target)]"/>
 							<param name="list_id" value="19202"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w2_wide))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w2_wide))"/>
 						</include>
 						<include content="WidgetListSquare">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w2_square)]"/>
+							<param name="content_path" value="$VAR[LumenW2Square]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w2_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w2_target)]"/>
 							<param name="list_id" value="19203"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w2_square))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w2_square))"/>
 						</include>
 						<include content="WidgetListPoster">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w3_poster)]"/>
+							<param name="content_path" value="$VAR[LumenW3Poster]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w3_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w3_target)]"/>
 							<param name="list_id" value="19301"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w3_poster))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w3_poster))"/>
 						</include>
 						<include content="WidgetListEpisodes">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w3_wide)]"/>
+							<param name="content_path" value="$VAR[LumenW3Wide]"/>
+							<param name="main_label" value="$INFO[ListItem.Label]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w3_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w3_target)]"/>
 							<param name="list_id" value="19302"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w3_wide))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w3_wide))"/>
 						</include>
 						<include content="WidgetListSquare">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w3_square)]"/>
+							<param name="content_path" value="$VAR[LumenW3Square]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w3_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w3_target)]"/>
 							<param name="list_id" value="19303"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w3_square))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w3_square))"/>
 						</include>
 						<include content="WidgetListPoster">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w4_poster)]"/>
+							<param name="content_path" value="$VAR[LumenW4Poster]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w4_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w4_target)]"/>
 							<param name="list_id" value="19401"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w4_poster))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w4_poster))"/>
 						</include>
 						<include content="WidgetListEpisodes">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w4_wide)]"/>
+							<param name="content_path" value="$VAR[LumenW4Wide]"/>
+							<param name="main_label" value="$INFO[ListItem.Label]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w4_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w4_target)]"/>
 							<param name="list_id" value="19402"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w4_wide))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w4_wide))"/>
 						</include>
 						<include content="WidgetListSquare">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w4_square)]"/>
+							<param name="content_path" value="$VAR[LumenW4Square]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w4_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w4_target)]"/>
 							<param name="list_id" value="19403"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w4_square))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w4_square))"/>
 						</include>
 						<include content="WidgetListPoster">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w5_poster)]"/>
+							<param name="content_path" value="$VAR[LumenW5Poster]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w5_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w5_target)]"/>
 							<param name="list_id" value="19501"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w5_poster))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w5_poster))"/>
 						</include>
 						<include content="WidgetListEpisodes">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w5_wide)]"/>
+							<param name="content_path" value="$VAR[LumenW5Wide]"/>
+							<param name="main_label" value="$INFO[ListItem.Label]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w5_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w5_target)]"/>
 							<param name="list_id" value="19502"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w5_wide))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w5_wide))"/>
 						</include>
 						<include content="WidgetListSquare">
-							<param name="content_path" value="$INFO[Container(9000).ListItem.Property(w5_square)]"/>
+							<param name="content_path" value="$VAR[LumenW5Square]"/>
 							<param name="widget_header" value="$INFO[Container(9000).ListItem.Property(w5_label)]"/>
 							<param name="widget_target" value="$INFO[Container(9000).ListItem.Property(w5_target)]"/>
 							<param name="list_id" value="19503"/>
-							<param name="list_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w5_square))"/>
+							<param name="force_visible" value="!String.IsEmpty(Container(9000).ListItem.Property(w5_square))"/>
 						</include>
 					</control>
 				</control>
@@ -1222,26 +1228,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.1.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.1.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.1.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.1.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.1.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.1.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.1.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.1.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.1.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.1.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.1.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.1.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.1.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.1.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.1.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.1.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.1.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.1.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.1.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.1.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.1.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.1.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.1.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.1.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.1.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.1.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.1.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.1.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.1.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.1.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.1.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.1.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.1.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.1.id)) + [!String.IsEqual(Skin.String(lm.1.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.1.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1267,26 +1283,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.2.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.2.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.2.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.2.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.2.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.2.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.2.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.2.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.2.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.2.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.2.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.2.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.2.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.2.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.2.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.2.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.2.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.2.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.2.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.2.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.2.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.2.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.2.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.2.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.2.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.2.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.2.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.2.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.2.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.2.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.2.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.2.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.2.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.2.id)) + [!String.IsEqual(Skin.String(lm.2.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.2.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1312,26 +1338,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.3.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.3.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.3.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.3.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.3.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.3.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.3.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.3.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.3.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.3.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.3.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.3.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.3.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.3.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.3.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.3.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.3.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.3.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.3.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.3.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.3.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.3.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.3.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.3.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.3.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.3.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.3.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.3.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.3.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.3.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.3.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.3.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.3.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.3.id)) + [!String.IsEqual(Skin.String(lm.3.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.3.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1357,26 +1393,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.4.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.4.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.4.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.4.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.4.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.4.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.4.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.4.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.4.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.4.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.4.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.4.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.4.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.4.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.4.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.4.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.4.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.4.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.4.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.4.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.4.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.4.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.4.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.4.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.4.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.4.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.4.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.4.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.4.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.4.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.4.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.4.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.4.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.4.id)) + [!String.IsEqual(Skin.String(lm.4.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.4.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1402,26 +1448,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.5.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.5.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.5.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.5.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.5.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.5.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.5.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.5.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.5.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.5.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.5.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.5.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.5.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.5.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.5.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.5.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.5.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.5.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.5.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.5.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.5.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.5.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.5.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.5.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.5.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.5.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.5.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.5.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.5.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.5.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.5.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.5.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.5.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.5.id)) + [!String.IsEqual(Skin.String(lm.5.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.5.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1447,26 +1503,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.6.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.6.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.6.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.6.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.6.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.6.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.6.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.6.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.6.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.6.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.6.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.6.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.6.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.6.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.6.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.6.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.6.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.6.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.6.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.6.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.6.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.6.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.6.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.6.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.6.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.6.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.6.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.6.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.6.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.6.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.6.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.6.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.6.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.6.id)) + [!String.IsEqual(Skin.String(lm.6.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.6.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1492,26 +1558,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.7.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.7.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.7.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.7.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.7.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.7.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.7.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.7.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.7.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.7.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.7.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.7.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.7.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.7.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.7.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.7.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.7.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.7.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.7.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.7.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.7.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.7.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.7.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.7.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.7.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.7.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.7.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.7.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.7.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.7.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.7.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.7.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.7.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.7.id)) + [!String.IsEqual(Skin.String(lm.7.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.7.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1537,26 +1613,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.8.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.8.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.8.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.8.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.8.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.8.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.8.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.8.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.8.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.8.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.8.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.8.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.8.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.8.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.8.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.8.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.8.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.8.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.8.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.8.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.8.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.8.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.8.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.8.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.8.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.8.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.8.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.8.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.8.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.8.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.8.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.8.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.8.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.8.id)) + [!String.IsEqual(Skin.String(lm.8.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.8.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1582,26 +1668,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.9.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.9.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.9.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.9.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.9.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.9.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.9.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.9.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.9.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.9.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.9.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.9.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.9.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.9.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.9.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.9.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.9.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.9.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.9.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.9.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.9.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.9.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.9.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.9.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.9.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.9.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.9.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.9.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.9.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.9.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.9.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.9.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.9.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.9.id)) + [!String.IsEqual(Skin.String(lm.9.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.9.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1627,26 +1723,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.10.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.10.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.10.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.10.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.10.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.10.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.10.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.10.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.10.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.10.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.10.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.10.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.10.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.10.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.10.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.10.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.10.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.10.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.10.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.10.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.10.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.10.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.10.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.10.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.10.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.10.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.10.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.10.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.10.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.10.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.10.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.10.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.10.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.10.id)) + [!String.IsEqual(Skin.String(lm.10.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.10.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1672,26 +1778,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.11.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.11.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.11.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.11.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.11.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.11.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.11.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.11.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.11.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.11.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.11.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.11.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.11.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.11.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.11.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.11.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.11.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.11.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.11.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.11.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.11.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.11.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.11.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.11.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.11.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.11.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.11.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.11.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.11.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.11.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.11.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.11.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.11.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.11.id)) + [!String.IsEqual(Skin.String(lm.11.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.11.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1717,26 +1833,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.12.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.12.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.12.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.12.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.12.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.12.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.12.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.12.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.12.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.12.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.12.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.12.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.12.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.12.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.12.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.12.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.12.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.12.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.12.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.12.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.12.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.12.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.12.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.12.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.12.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.12.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.12.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.12.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.12.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.12.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.12.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.12.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.12.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.12.id)) + [!String.IsEqual(Skin.String(lm.12.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.12.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1762,26 +1888,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.13.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.13.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.13.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.13.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.13.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.13.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.13.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.13.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.13.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.13.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.13.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.13.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.13.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.13.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.13.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.13.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.13.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.13.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.13.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.13.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.13.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.13.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.13.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.13.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.13.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.13.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.13.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.13.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.13.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.13.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.13.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.13.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.13.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.13.id)) + [!String.IsEqual(Skin.String(lm.13.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.13.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1807,26 +1943,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.14.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.14.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.14.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.14.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.14.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.14.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.14.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.14.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.14.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.14.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.14.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.14.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.14.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.14.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.14.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.14.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.14.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.14.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.14.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.14.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.14.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.14.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.14.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.14.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.14.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.14.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.14.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.14.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.14.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.14.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.14.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.14.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.14.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.14.id)) + [!String.IsEqual(Skin.String(lm.14.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.14.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1852,26 +1998,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.15.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.15.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.15.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.15.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.15.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.15.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.15.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.15.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.15.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.15.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.15.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.15.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.15.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.15.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.15.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.15.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.15.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.15.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.15.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.15.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.15.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.15.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.15.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.15.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.15.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.15.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.15.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.15.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.15.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.15.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.15.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.15.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.15.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.15.id)) + [!String.IsEqual(Skin.String(lm.15.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.15.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1897,26 +2053,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.16.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.16.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.16.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.16.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.16.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.16.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.16.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.16.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.16.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.16.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.16.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.16.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.16.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.16.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.16.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.16.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.16.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.16.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.16.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.16.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.16.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.16.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.16.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.16.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.16.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.16.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.16.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.16.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.16.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.16.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.16.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.16.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.16.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.16.id)) + [!String.IsEqual(Skin.String(lm.16.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.16.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1942,26 +2108,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.17.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.17.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.17.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.17.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.17.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.17.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.17.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.17.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.17.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.17.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.17.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.17.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.17.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.17.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.17.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.17.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.17.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.17.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.17.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.17.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.17.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.17.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.17.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.17.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.17.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.17.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.17.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.17.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.17.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.17.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.17.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.17.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.17.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.17.id)) + [!String.IsEqual(Skin.String(lm.17.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.17.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -1987,26 +2163,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.18.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.18.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.18.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.18.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.18.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.18.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.18.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.18.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.18.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.18.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.18.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.18.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.18.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.18.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.18.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.18.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.18.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.18.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.18.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.18.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.18.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.18.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.18.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.18.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.18.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.18.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.18.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.18.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.18.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.18.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.18.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.18.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.18.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.18.id)) + [!String.IsEqual(Skin.String(lm.18.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.18.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -2032,26 +2218,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.19.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.19.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.19.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.19.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.19.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.19.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.19.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.19.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.19.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.19.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.19.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.19.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.19.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.19.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.19.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.19.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.19.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.19.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.19.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.19.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.19.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.19.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.19.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.19.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.19.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.19.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.19.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.19.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.19.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.19.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.19.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.19.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.19.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.19.id)) + [!String.IsEqual(Skin.String(lm.19.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.19.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						<item>
@@ -2077,26 +2273,36 @@
 							<property name="w1_poster">$INFO[Skin.String(lm.20.w1.poster)]</property>
 							<property name="w1_wide">$INFO[Skin.String(lm.20.w1.wide)]</property>
 							<property name="w1_square">$INFO[Skin.String(lm.20.w1.square)]</property>
+							<property name="w1_refresh">$INFO[Skin.String(lm.20.w1.refresh)]</property>
+							<property name="w1_sep">$INFO[Skin.String(lm.20.w1.sep)]</property>
 							<property name="w2_label">$INFO[Skin.String(lm.20.w2.label)]</property>
 							<property name="w2_target">$INFO[Skin.String(lm.20.w2.target)]</property>
 							<property name="w2_poster">$INFO[Skin.String(lm.20.w2.poster)]</property>
 							<property name="w2_wide">$INFO[Skin.String(lm.20.w2.wide)]</property>
 							<property name="w2_square">$INFO[Skin.String(lm.20.w2.square)]</property>
+							<property name="w2_refresh">$INFO[Skin.String(lm.20.w2.refresh)]</property>
+							<property name="w2_sep">$INFO[Skin.String(lm.20.w2.sep)]</property>
 							<property name="w3_label">$INFO[Skin.String(lm.20.w3.label)]</property>
 							<property name="w3_target">$INFO[Skin.String(lm.20.w3.target)]</property>
 							<property name="w3_poster">$INFO[Skin.String(lm.20.w3.poster)]</property>
 							<property name="w3_wide">$INFO[Skin.String(lm.20.w3.wide)]</property>
 							<property name="w3_square">$INFO[Skin.String(lm.20.w3.square)]</property>
+							<property name="w3_refresh">$INFO[Skin.String(lm.20.w3.refresh)]</property>
+							<property name="w3_sep">$INFO[Skin.String(lm.20.w3.sep)]</property>
 							<property name="w4_label">$INFO[Skin.String(lm.20.w4.label)]</property>
 							<property name="w4_target">$INFO[Skin.String(lm.20.w4.target)]</property>
 							<property name="w4_poster">$INFO[Skin.String(lm.20.w4.poster)]</property>
 							<property name="w4_wide">$INFO[Skin.String(lm.20.w4.wide)]</property>
 							<property name="w4_square">$INFO[Skin.String(lm.20.w4.square)]</property>
+							<property name="w4_refresh">$INFO[Skin.String(lm.20.w4.refresh)]</property>
+							<property name="w4_sep">$INFO[Skin.String(lm.20.w4.sep)]</property>
 							<property name="w5_label">$INFO[Skin.String(lm.20.w5.label)]</property>
 							<property name="w5_target">$INFO[Skin.String(lm.20.w5.target)]</property>
 							<property name="w5_poster">$INFO[Skin.String(lm.20.w5.poster)]</property>
 							<property name="w5_wide">$INFO[Skin.String(lm.20.w5.wide)]</property>
 							<property name="w5_square">$INFO[Skin.String(lm.20.w5.square)]</property>
+							<property name="w5_refresh">$INFO[Skin.String(lm.20.w5.refresh)]</property>
+							<property name="w5_sep">$INFO[Skin.String(lm.20.w5.sep)]</property>
 							<visible>Skin.HasSetting(lm.set) + !String.IsEmpty(Skin.String(lm.20.id)) + [!String.IsEqual(Skin.String(lm.20.id),disc) | System.HasMediaDVD] + [!String.IsEqual(Skin.String(lm.20.id),games) | System.GetBool(gamesgeneral.enable)]</visible>
 						</item>
 						</content>

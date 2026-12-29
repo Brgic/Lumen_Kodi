@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lumen: ruhige Ansicht im Stil der Streamingdienste.
+     Oben rechts das Hintergrundbild des gewählten Eintrags, weich nach links und unten
+     ausgeblendet, links Titel, eine Infozeile und drei Zeilen Inhalt, unten eine Reihe. -->
+<includes>
+	<include name="View_505_Spotlight">
+		<control type="group">
+			<visible>Control.IsVisible(505)</visible>
+			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<!-- Grund: ganze Fläche in der Hintergrundfarbe, damit keine Kanten entstehen -->
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="background">colors/white.png</texture>
+			</control>
+			<!-- Bild -->
+			<control type="group">
+				<right>0</right>
+				<top>0</top>
+				<width>1380</width>
+				<height>776</height>
+				<control type="image">
+					<width>1380</width>
+					<height>776</height>
+					<aspectratio aligny="top">scale</aspectratio>
+					<fadetime>400</fadetime>
+					<texture background="true" colordiffuse="B3FFFFFF">$VAR[SpotlightArtVar]</texture>
+				</control>
+				<control type="image">
+					<width>760</width>
+					<height>776</height>
+					<texture colordiffuse="background">lumen/fade-left.png</texture>
+				</control>
+				<control type="image">
+					<top>316</top>
+					<width>1380</width>
+					<height>460</height>
+					<texture colordiffuse="background">lumen/fade-bottom.png</texture>
+				</control>
+			</control>
+			<!-- Text -->
+			<control type="group">
+				<left>100</left>
+				<top>200</top>
+				<width>860</width>
+				<control type="image">
+					<width>36</width>
+					<height>5</height>
+					<texture border="3" colordiffuse="button_focus">lumen/bar.png</texture>
+				</control>
+				<control type="label">
+					<top>22</top>
+					<height>70</height>
+					<font>font52_title</font>
+					<label>$VAR[SpotlightTitleVar]</label>
+					<shadowcolor>text_shadow</shadowcolor>
+				</control>
+				<control type="label">
+					<top>96</top>
+					<height>40</height>
+					<font>font27</font>
+					<textcolor>soft</textcolor>
+					<label>$VAR[SpotlightInfoVar]</label>
+				</control>
+				<control type="textbox">
+					<top>150</top>
+					<height>130</height>
+					<font>font27</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$VAR[PlotTextBoxVar]</label>
+					<shadowcolor>text_shadow</shadowcolor>
+				</control>
+			</control>
+			<!-- Reihe -->
+			<control type="list" id="505">
+				<left>70</left>
+				<right>0</right>
+				<top>660</top>
+				<height>320</height>
+				<orientation>horizontal</orientation>
+				<scrolltime tween="cubic" easing="out">380</scrolltime>
+				<onup>9000</onup>
+				<onleft>505</onleft>
+				<onright>505</onright>
+				<ondown>505</ondown>
+				<preloaditems>2</preloaditems>
+				<viewtype label="31763">wide</viewtype>
+				<visible>Window.IsActive(videos)</visible>
+				<itemlayout width="412" height="320">
+					<include content="SpotlightTile">
+						<param name="focused" value="false"/>
+					</include>
+				</itemlayout>
+				<focusedlayout width="412" height="320">
+					<include content="SpotlightTile">
+						<param name="focused" value="true"/>
+					</include>
+				</focusedlayout>
+			</control>
+		</control>
+	</include>
+	<include name="SpotlightTile">
+		<definition>
+			<control type="group">
+				<left>16</left>
+				<top>24</top>
+				<animation effect="zoom" start="100" end="106" center="190,107" time="200" tween="quadratic" easing="out" condition="$PARAM[focused] + Control.HasFocus(505)">Conditional</animation>
+				<control type="image">
+					<width>380</width>
+					<height>214</height>
+					<texture border="18">lumen/tile.png</texture>
+				</control>
+				<control type="label">
+					<left>20</left>
+					<right>20</right>
+					<height>214</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>font_tile</font>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(thumb))</visible>
+				</control>
+				<control type="image">
+					<width>380</width>
+					<height>214</height>
+					<aspectratio>scale</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true" diffuse="lumen/mask-wide.png">$VAR[SpotlightTileArtVar]</texture>
+				</control>
+				<control type="progress">
+					<left>20</left>
+					<right>20</right>
+					<top>196</top>
+					<height>6</height>
+					<texturebg border="3" colordiffuse="66FFFFFF">lumen/bar.png</texturebg>
+					<midtexture border="3" colordiffuse="button_focus">lumen/bar.png</midtexture>
+					<info>ListItem.PercentPlayed</info>
+					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+				</control>
+				<control type="image">
+					<width>380</width>
+					<height>214</height>
+					<texture border="18" colordiffuse="focus_tint">lumen/ring.png</texture>
+					<visible>$PARAM[focused] + Control.HasFocus(505)</visible>
+					<animation effect="fade" time="160">VisibleChange</animation>
+				</control>
+				<control type="label">
+					<top>226</top>
+					<width>380</width>
+					<height>40</height>
+					<font>font27</font>
+					<textcolor>soft</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>!$PARAM[focused] | !Control.HasFocus(505)</visible>
+				</control>
+				<control type="label">
+					<top>226</top>
+					<width>380</width>
+					<height>40</height>
+					<font>font27</font>
+					<scroll>true</scroll>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>$PARAM[focused] + Control.HasFocus(505)</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+</includes>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<include content="LumenUpNext">
+		<param name="heading" value="$LOCALIZE[31780]"/>
+		<param name="play_label" value="$LOCALIZE[31783]"/>
+		<param name="close_label" value="$LOCALIZE[31784]"/>
+	</include>
+</window>

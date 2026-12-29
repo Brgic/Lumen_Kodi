@@ -963,3 +963,103 @@ msgstr "Pro Kachel passen höchstens %d Widgets."
 msgctxt "#31762"
 msgid "Your own widgets replace the standard rows of this tile."
 msgstr "Eigene Widgets ersetzen die Standard-Reihen dieser Kachel."
+
+msgctxt "#31763"
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "#31764"
+msgid "Movies: trending"
+msgstr "Filme: im Trend"
+
+msgctxt "#31765"
+msgid "Movies: popular"
+msgstr "Filme: beliebt"
+
+msgctxt "#31766"
+msgid "Movies: in cinemas"
+msgstr "Filme: im Kino"
+
+msgctxt "#31767"
+msgid "Movies: coming soon"
+msgstr "Filme: demnächst"
+
+msgctxt "#31768"
+msgid "Movies: top rated"
+msgstr "Filme: bestbewertet"
+
+msgctxt "#31769"
+msgid "Series: trending"
+msgstr "Serien: im Trend"
+
+msgctxt "#31770"
+msgid "Series: popular"
+msgstr "Serien: beliebt"
+
+msgctxt "#31771"
+msgid "Series: new today"
+msgstr "Serien: heute neu"
+
+msgctxt "#31772"
+msgid "Series: on the air"
+msgstr "Serien: laufen gerade"
+
+msgctxt "#31773"
+msgid "Series: top rated"
+msgstr "Serien: bestbewertet"
+
+msgctxt "#31774"
+msgid "Refresh"
+msgstr "Neu laden"
+
+msgctxt "#31775"
+msgid "never"
+msgstr "nie"
+
+msgctxt "#31776"
+msgid "every %s min"
+msgstr "alle %s Min."
+
+msgctxt "#31777"
+msgid "This needs the addon \"TMDb Helper\" from the Kodi repository. Install it now?"
+msgstr "Dafür braucht es das Addon „TMDb Helper“ aus dem Kodi-Repository. Jetzt installieren?"
+
+msgctxt "#31778"
+msgid "Movies and series from TMDb"
+msgstr "Filme und Serien von TMDb"
+
+msgctxt "#31779"
+msgid "Up next"
+msgstr "Als Nächstes"
+
+msgctxt "#31780"
+msgid "Still watching?"
+msgstr "Schaust du noch?"
+
+msgctxt "#31781"
+msgid "Watch now"
+msgstr "Jetzt ansehen"
+
+msgctxt "#31782"
+msgid "Close"
+msgstr "Schliessen"
+
+msgctxt "#31783"
+msgid "Continue"
+msgstr "Weiter ansehen"
+
+msgctxt "#31784"
+msgid "Stop"
+msgstr "Beenden"
+
+msgctxt "#31786"
+msgid "Up Next (next episode)"
+msgstr "Up Next (nächste Folge)"
+
+msgctxt "#31787"
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgctxt "#31788"
+msgid "Install"
+msgstr "Installieren"

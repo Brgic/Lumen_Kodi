@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lumen: Fenster für das Addon „Up Next“ (service.upnext).
+     Up Next füllt Window.Property(...) und erwartet die Knöpfe 3012 (ansehen/weiter),
+     3013 (schliessen/beenden) und den Fortschritt 3014 (Countdown). -->
+<includes>
+	<include name="LumenUpNext">
+		<param name="heading">$LOCALIZE[31779]</param>
+		<param name="play_label">$LOCALIZE[31781]</param>
+		<param name="close_label">$LOCALIZE[31782]</param>
+		<definition>
+			<defaultcontrol always="true">3012</defaultcontrol>
+			<onload>Dialog.Close(fullscreeninfo,true)</onload>
+			<onload>Dialog.Close(videoosd,true)</onload>
+			<controls>
+				<control type="group">
+					<right>70</right>
+					<bottom>110</bottom>
+					<width>900</width>
+					<height>274</height>
+					<animation type="WindowOpen" reversible="false">
+						<effect type="fade" start="0" end="100" time="400"/>
+						<effect type="slide" start="0,40" end="0,0" time="400" tween="cubic" easing="out"/>
+					</animation>
+					<animation type="WindowClose" reversible="false">
+						<effect type="fade" start="100" end="0" time="300"/>
+						<effect type="slide" start="0,0" end="0,40" time="300" tween="cubic" easing="in"/>
+					</animation>
+					<control type="image">
+						<width>900</width>
+						<height>274</height>
+						<texture colordiffuse="dialog_tint" border="26">lumen/dialog.png</texture>
+					</control>
+					<control type="image">
+						<left>24</left>
+						<top>24</top>
+						<width>300</width>
+						<height>169</height>
+						<texture border="18">lumen/tile.png</texture>
+					</control>
+					<control type="image">
+						<left>24</left>
+						<top>24</top>
+						<width>300</width>
+						<height>169</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true" diffuse="lumen/mask-wide.png">$VAR[UpNextArtVar]</texture>
+					</control>
+					<control type="group">
+						<left>350</left>
+						<top>22</top>
+						<width>526</width>
+						<control type="label">
+							<height>36</height>
+							<font>font27</font>
+							<textcolor>button_focus</textcolor>
+							<label>$PARAM[heading]$INFO[Window.Property(remaining),  ·  , s]</label>
+						</control>
+						<control type="label">
+							<top>38</top>
+							<height>48</height>
+							<font>font32_title</font>
+							<label>$VAR[UpNextTitleVar]</label>
+						</control>
+						<control type="label">
+							<top>86</top>
+							<height>40</height>
+							<font>font27</font>
+							<textcolor>soft</textcolor>
+							<label>$VAR[UpNextSubVar]</label>
+						</control>
+						<control type="grouplist" id="20">
+							<top>134</top>
+							<height>80</height>
+							<orientation>horizontal</orientation>
+							<itemgap>16</itemgap>
+							<onup>noop</onup>
+							<ondown>noop</ondown>
+							<include content="LumenPill">
+								<param name="control_id" value="3012"/>
+								<param name="label" value="$PARAM[play_label]"/>
+								<param name="onclick" value="noop"/>
+							</include>
+							<include content="LumenPill">
+								<param name="control_id" value="3013"/>
+								<param name="label" value="$PARAM[close_label]"/>
+								<param name="onclick" value="noop"/>
+							</include>
+						</control>
+					</control>
+					<control type="progress" id="3014">
+						<left>26</left>
+						<right>26</right>
+						<top>246</top>
+						<height>6</height>
+						<texturebg border="3" colordiffuse="33FFFFFF">lumen/bar.png</texturebg>
+						<midtexture border="3" colordiffuse="button_focus">lumen/bar.png</midtexture>
+					</control>
+				</control>
+			</controls>
+		</definition>
+	</include>
+</includes>

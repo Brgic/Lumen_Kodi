@@ -19,6 +19,8 @@
 	<include file="View_500_Wall.xml" />
 	<include file="View_501_Banner.xml" />
 	<include file="View_502_FanArt.xml" />
+	<include file="View_505_Spotlight.xml" />
+	<include file="Includes_UpNext.xml" />
 	<include file="Variables.xml" />
 	<constant name="DepthDialog">0.50</constant>
 	<constant name="DepthDialog+">0.52</constant>
@@ -1288,7 +1290,7 @@
 						<fadetime>400</fadetime>
 						<animation effect="fade" time="400">VisibleChange</animation>
 						<texture background="true" colordiffuse="37FFFFFF">$VAR[MediaFanartVar]</texture>
-						<visible>!Control.IsVisible(502) | $EXP[infodialog_active]</visible>
+						<visible>[!Control.IsVisible(502) + !Control.IsVisible(505)] | $EXP[infodialog_active]</visible>
 					</control>
 					<control type="image">
 						<left>-3</left>
@@ -1300,7 +1302,7 @@
 						<include>OpenClose_Left</include>
 						<animation effect="fade" time="400">VisibleChange</animation>
 						<texture background="true" colordiffuse="37FFFFFF">$VAR[PosterVar]</texture>
-						<visible>!Control.IsVisible(32111)</visible>
+						<visible>!Control.IsVisible(32111) + !Control.IsVisible(505)</visible>
 					</control>
 				</control>
 			</control>

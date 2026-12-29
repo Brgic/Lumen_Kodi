@@ -182,6 +182,13 @@
 					<selected>!Skin.HasSetting(lumen_no_editpill)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_editpill)</onclick>
 				</control>
+				<control type="button" id="6203">
+					<label>$LOCALIZE[31786]</label>
+					<label2>$VAR[UpNextStateVar]</label2>
+					<include>DefaultSettingButton</include>
+					<onclick condition="System.HasAddon(service.upnext)">Addon.OpenSettings(service.upnext)</onclick>
+					<onclick condition="!System.HasAddon(service.upnext)">InstallAddon(service.upnext)</onclick>
+				</control>
 				<control type="radiobutton" id="621">
 					<label>$LOCALIZE[31008]</label>
 					<include>DefaultSettingButton</include>

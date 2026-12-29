@@ -21,6 +21,10 @@ Nur die ZIP, ohne Updates: [skin.lumen.zip](https://github.com/Brgic/Lumen_Kodi/
 - **Hintergrund:** Skin konfigurieren → 8 Verläufe oder ein eigenes Bild (wird abgedunkelt).
 - **Menü bearbeiten:** Pfeil hoch → „Bearbeiten“. Kacheln verschieben, umbenennen, entfernen oder neue hinzufügen (Favorit, Addon, Ordner, Android-App), höchstens 20. Favoriten und Ordner zeigen ihren Inhalt als Reihe darunter. Den Knopf kann man in den Skin-Einstellungen ausblenden.
 - **Widgets bearbeiten:** im Editor eine Kachel wählen → „Widgets“. Bis zu 5 eigene Reihen pro Kachel, aus einem Ordner in einem Addon, der Bibliothek, einem Favoriten oder einem Ordner; je als Hochformat, Querformat oder quadratisch. Eigene Widgets ersetzen die Standard-Reihen der Kachel, „Zurück zu den Standard-Widgets“ holt sie wieder.
+- **Widgets von TMDb:** Widget hinzufügen → „Filme und Serien von TMDb“: im Trend, beliebt, im Kino, demnächst, bestbewertet – ohne eigene Bibliothek. Braucht das Addon „TMDb Helper“, der Skin bietet die Installation an.
+- **Neu laden:** Widgets aus Addons laden auf Wunsch alle 10, 30 oder 60 Minuten neu (Widget wählen → „Neu laden“). TMDb-Widgets starten mit 60 Minuten.
+- **Ansicht „Spotlight“:** in Videos unter Optionen → Ansicht. Oben das Hintergrundbild mit Titel, Infos und Inhalt, unten eine Reihe mit Querformat-Bildern.
+- **Up Next:** Skin-Einstellungen → Allgemein → „Up Next (nächste Folge)“ installiert das Addon. Kurz vor Schluss einer Folge erscheint unten rechts eine Karte mit der nächsten Folge.
 - **Eintrag aus einem Addon:** neue Kachel → „Eintrag aus einem Addon“, dann durch die Ordner des Addons gehen und einen Ordner oder ein einzelnes Video als Kachel nehmen.
 - **Akzentfarbe:** Skin konfigurieren → Artwork → 24 Farben, auf Wunsch auch für den Fokusrand.
 

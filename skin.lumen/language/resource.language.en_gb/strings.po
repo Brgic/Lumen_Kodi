@@ -1121,3 +1121,103 @@ msgstr ""
 msgctxt "#31762"
 msgid "Your own widgets replace the standard rows of this tile."
 msgstr ""
+
+msgctxt "#31763"
+msgid "Spotlight"
+msgstr ""
+
+msgctxt "#31764"
+msgid "Movies: trending"
+msgstr ""
+
+msgctxt "#31765"
+msgid "Movies: popular"
+msgstr ""
+
+msgctxt "#31766"
+msgid "Movies: in cinemas"
+msgstr ""
+
+msgctxt "#31767"
+msgid "Movies: coming soon"
+msgstr ""
+
+msgctxt "#31768"
+msgid "Movies: top rated"
+msgstr ""
+
+msgctxt "#31769"
+msgid "Series: trending"
+msgstr ""
+
+msgctxt "#31770"
+msgid "Series: popular"
+msgstr ""
+
+msgctxt "#31771"
+msgid "Series: new today"
+msgstr ""
+
+msgctxt "#31772"
+msgid "Series: on the air"
+msgstr ""
+
+msgctxt "#31773"
+msgid "Series: top rated"
+msgstr ""
+
+msgctxt "#31774"
+msgid "Refresh"
+msgstr ""
+
+msgctxt "#31775"
+msgid "never"
+msgstr ""
+
+msgctxt "#31776"
+msgid "every %s min"
+msgstr ""
+
+msgctxt "#31777"
+msgid "This needs the addon \"TMDb Helper\" from the Kodi repository. Install it now?"
+msgstr ""
+
+msgctxt "#31778"
+msgid "Movies and series from TMDb"
+msgstr ""
+
+msgctxt "#31779"
+msgid "Up next"
+msgstr ""
+
+msgctxt "#31780"
+msgid "Still watching?"
+msgstr ""
+
+msgctxt "#31781"
+msgid "Watch now"
+msgstr ""
+
+msgctxt "#31782"
+msgid "Close"
+msgstr ""
+
+msgctxt "#31783"
+msgid "Continue"
+msgstr ""
+
+msgctxt "#31784"
+msgid "Stop"
+msgstr ""
+
+msgctxt "#31786"
+msgid "Up Next (next episode)"
+msgstr ""
+
+msgctxt "#31787"
+msgid "Settings"
+msgstr ""
+
+msgctxt "#31788"
+msgid "Install"
+msgstr ""
