@@ -8,6 +8,9 @@ RunScript(special://skin/scripts/lumen.py,ring)        Fokusrand weiss/farbig
 
 Die Kacheln stehen in den Skin-Einstellungen (lm.1.id, lm.1.label, ...).
 Solange lm.set nicht gesetzt ist, zeigt der Skin sein Standardmenü.
+Eigene Widgets einer Kachel: lm.N.wset = 1 und lm.N.wK.label/.target sowie der
+Pfad in genau einem von lm.N.wK.poster/.wide/.square (die Darstellung).
+Dann ist lm.N.menu = 19000 und die Standard-Reihen der Kachel sind aus.
 """
 import json
 import sys
@@ -15,7 +18,10 @@ import xbmc
 import xbmcgui
 
 SLOTS = 20
+WIDGETS = 5
 FIELDS = ('id', 'label', 'menu', 'action', 'widget', 'target')
+STYLES = ('poster', 'wide', 'square')
+OWN_ROWS = '19000'
 # id: (Text, Widget-Gruppe, Aktion, alter Ausblende-Schalter)
 BUILTIN = [
     ('movies', 342, '5000', '', 'HomeMenuNoMovieButton'),
@@ -93,7 +99,26 @@ def has(cond):
 def builtin(bid):
     for i, text, menu, action, _ in BUILTIN:
         if i == bid:
-            return dict(id=i, label=L(text), menu=menu, action=action, widget='', target='')
+            return dict(id=i, label=L(text), menu=menu, action=action, widget='', target='', widgets=[])
+
+
+def base_menu(t):
+    for i, _, menu, _, _ in BUILTIN:
+        if i == t['id']:
+            return menu
+    return '18000'
+
+
+def load_widgets(n):
+    out = []
+    for k in range(1, WIDGETS + 1):
+        w = 'lm.%d.w%d.' % (n, k)
+        for style in STYLES:
+            path = get(w + style)
+            if path:
+                out.append(dict(label=get(w + 'label'), target=get(w + 'target') or 'videos', path=path, style=style))
+                break
+    return out
 
 
 def load():
@@ -106,6 +131,7 @@ def load():
     for n in range(1, SLOTS + 1):
         t = {f: get('lm.%d.%s' % (n, f)) for f in FIELDS}
         if t['id']:
+            t['widgets'] = load_widgets(n)
             items.append(t)
     return items
 
@@ -113,14 +139,25 @@ def load():
 def save(items):
     for n in range(1, SLOTS + 1):
         t = items[n - 1] if n <= len(items) else {}
+        ws = t.get('widgets') or []
+        if t:
+            t['menu'] = OWN_ROWS if ws else base_menu(t)
         for f in FIELDS:
             put('lm.%d.%s' % (n, f), t.get(f, ''))
+        for k in range(1, WIDGETS + 1):
+            w = ws[k - 1] if k <= len(ws) else {}
+            pre = 'lm.%d.w%d.' % (n, k)
+            put(pre + 'label', w.get('label', ''))
+            put(pre + 'target', w.get('target', ''))
+            for style in STYLES:
+                put(pre + style, w.get('path', '') if w.get('style') == style else '')
+        put('lm.%d.wset' % n, '1' if ws else '')
     # Befehle laufen der Reihe nach; auf den letzten warten heisst: alles ist gespeichert
     xbmc.executebuiltin('Skin.SetBool(lm.set)', True)
 
 
 def own(label, action, widget='', target='videos'):
-    return dict(id='own', label=label, menu='18000', action=action, widget=widget, target=target)
+    return dict(id='own', label=label, menu='18000', action=action, widget=widget, target=target, widgets=[])
 
 
 def pick(heading, entries):
@@ -178,6 +215,177 @@ def from_android():
     return pick(L(31737), out)
 
 
+# ---------- Addons durchsuchen ----------
+KINDS = (('video', 'video', 'videos'), ('audio', 'music', 'music'), ('image', 'pictures', 'pictures'))
+
+
+def addon_list():
+    out = []
+    for content, media, target in KINDS:
+        for a in rpc('Addons.GetAddons', type='xbmc.python.pluginsource', content=content, enabled=True,
+                     properties=['name']).get('addons') or []:
+            out.append((a['name'], (a['addonid'], a['name'], media, target)))
+    seen, res = set(), []
+    for e in sorted(out, key=lambda e: e[0].lower()):
+        if e[1][0] not in seen:
+            seen.add(e[1][0])
+            res.append(e)
+    return res
+
+
+def browse_addon(files_too):
+    """Durch die Ordner eines Addons gehen. Ergebnis: dict(path, label, target, folder) oder None."""
+    start = pick(L(31735), addon_list())
+    if not start:
+        return None
+    aid, name, media, target = start
+    stack = [('plugin://%s/' % aid, name)]
+    while stack:
+        path, label = stack[-1]
+        files = rpc('Files.GetDirectory', directory=path, media=media).get('files') or []
+        rows, vals = ['+  ' + L(31757)], [None]
+        for f in files:
+            folder = f.get('filetype') == 'directory'
+            if folder or files_too:
+                rows.append(('\u203a  ' if folder else '\u2022  ') + f['label'])
+                vals.append(f)
+        n = DLG.select(' / '.join(x[1] for x in stack[-3:]), rows)
+        if n < 0:
+            stack.pop()
+        elif n == 0:
+            return dict(path=path, label=label, target=target, folder=True)
+        elif vals[n].get('filetype') == 'directory':
+            stack.append((vals[n]['file'], vals[n]['label']))
+        else:
+            return dict(path=vals[n]['file'], label=vals[n]['label'], target=target, folder=False)
+    return None
+
+
+def from_addon_entry():
+    e = browse_addon(True)
+    if not e:
+        return None
+    name = DLG.input(L(31732), e['label'])
+    if not name:
+        return None
+    if e['folder']:
+        return own(name, 'ActivateWindow(%s,%s,return)' % (e['target'], quote(e['path'])), e['path'], e['target'])
+    return own(name, 'PlayMedia(%s)' % quote(e['path']))
+
+
+LIBRARY = [  # Text, Pfad, Fenster, Darstellung
+    (31010, 'special://skin/playlists/inprogress_movies.xsp', 'videos', 'poster'),
+    (20386, 'special://skin/playlists/recent_unwatched_movies.xsp', 'videos', 'poster'),
+    (31007, 'special://skin/playlists/unwatched_movies.xsp', 'videos', 'poster'),
+    (31006, 'special://skin/playlists/random_movies.xsp', 'videos', 'poster'),
+    (626, 'videodb://inprogresstvshows', 'videos', 'poster'),
+    (20387, 'special://skin/playlists/recent_unwatched_episodes.xsp', 'videos', 'wide'),
+    (31122, 'special://skin/playlists/unwatched_tvshows.xsp', 'videos', 'poster'),
+    (517, 'musicdb://recentlyplayedalbums', 'music', 'square'),
+    (359, 'musicdb://recentlyaddedalbums/', 'music', 'square'),
+    (31012, 'special://skin/playlists/random_albums.xsp', 'music', 'square'),
+]
+
+
+def widget_source():
+    """Quelle für ein Widget: dict(path, label, target, style) oder None."""
+    kind = pick(L(31748), [(L(31756) + ' …', 'addon'), (L(31758) + ' …', 'lib'),
+                           (L(31734) + ' …', 'fav'), (L(31736) + ' …', 'folder')])
+    if kind == 'addon':
+        e = browse_addon(False)
+        if e:
+            e['style'] = 'square' if e['target'] == 'music' else 'poster'
+        return e
+    if kind == 'lib':
+        e = pick(L(31758), [(L(a), (a, b, c, d)) for a, b, c, d in LIBRARY])
+        return e and dict(label=L(e[0]), path=e[1], target=e[2], style=e[3])
+    if kind == 'fav':
+        favs = rpc('Favourites.GetFavourites', properties=['window', 'windowparameter']).get('favourites') or []
+        e = pick(L(31734), [(f['title'], f) for f in favs if f.get('type') == 'window' and f.get('windowparameter')])
+        if e:
+            t = 'music' if e.get('window', '').lower().startswith('music') else 'videos'
+            return dict(label=e['title'], path=e['windowparameter'], target=t,
+                        style='square' if t == 'music' else 'poster')
+        return None
+    if kind == 'folder':
+        t = pick(L(31736), [(L(3), 'videos'), (L(2), 'music')])
+        if not t:
+            return None
+        path = DLG.browse(0, L(31736), 'video' if t == 'videos' else 'music')
+        if path:
+            return dict(label=path.rstrip('/\\').replace('\\', '/').split('/')[-1], path=path, target=t,
+                        style='square' if t == 'music' else 'poster')
+    return None
+
+
+def style_name(style):
+    return L({'poster': 31752, 'wide': 31753, 'square': 31754}[style])
+
+
+def edit_widget(ws, k):
+    last = 0
+    while True:
+        w = ws[k]
+        acts = []
+        if k > 0:
+            acts.append((L(31749), 'up'))
+        if k < len(ws) - 1:
+            acts.append((L(31750), 'down'))
+        acts += [(L(31732), 'name'), ('%s: %s' % (L(31751), style_name(w['style'])), 'style'), (L(31755), 'del')]
+        names = [a[1] for a in acts]
+        n = DLG.select(w['label'], [a[0] for a in acts], preselect=names.index(last) if last in names else 0)
+        if n < 0:
+            return k
+        last = names[n]
+        if last in ('up', 'down'):
+            new = k - 1 if last == 'up' else k + 1
+            ws.insert(new, ws.pop(k))
+            k = new
+        elif last == 'name':
+            name = DLG.input(L(31732), w['label'])
+            if name:
+                w['label'] = name
+        elif last == 'style':
+            s = pick(L(31751), [(style_name(x), x) for x in STYLES])
+            if s:
+                w['style'] = s
+        else:
+            ws.pop(k)
+            return max(0, min(k, len(ws) - 1))
+
+
+def edit_widgets(items, pos):
+    t = items[pos]
+    ws, k = t.setdefault('widgets', []), 0
+    while True:
+        rows = ['%d.  %s  ·  %s' % (i + 1, w['label'], style_name(w['style'])) for i, w in enumerate(ws)]
+        extra = ['+  ' + L(31748)] + ([L(31759)] if ws else [])
+        n = DLG.select('%s  ·  %s' % (t['label'], L(31746)), rows + extra, preselect=k)
+        if n < 0:
+            return
+        if n < len(ws):
+            k = edit_widget(ws, n)
+        elif n == len(ws):
+            if len(ws) >= WIDGETS:
+                DLG.ok(L(31746), L(31760) % WIDGETS)
+                continue
+            if not ws and t['id'] != 'own' and not DLG.yesno(L(31746), L(31762)):
+                continue
+            w = widget_source()
+            if not w:
+                continue
+            name = DLG.input(L(31732), w['label'])
+            if not name:
+                continue
+            w['label'] = name
+            ws.append(dict(label=w['label'], path=w['path'], target=w['target'], style=w['style']))
+            k = edit_widget(ws, len(ws) - 1)
+        else:
+            del ws[:]
+            k = 0
+        save(items)
+
+
 def add(items):
     if len(items) >= SLOTS:
         DLG.ok(L(31720), L(31740) % SLOTS)
@@ -185,7 +393,7 @@ def add(items):
     used = {t['id'] for t in items}
     entries = [(L(b[1]), ('std', b[0])) for b in BUILTIN if b[0] not in used]
     entries += [(L(31734) + ' …', ('own', from_favourite)), (L(31735) + ' …', ('own', from_addon)),
-                (L(31736) + ' …', ('own', from_folder))]
+                (L(31756) + ' …', ('own', from_addon_entry)), (L(31736) + ' …', ('own', from_folder))]
     if has('System.Platform.Android'):
         entries.append((L(31737) + ' …', ('own', from_android)))
     choice = pick(L(31721), entries)
@@ -203,7 +411,8 @@ def edit_tile(items, pos):
             acts += [(L(31730), 'left'), (L(31741), 'first')]
         if pos < len(items) - 1:
             acts += [(L(31731), 'right'), (L(31742), 'last')]
-        acts += [(L(31732), 'name'), (L(31733), 'del')]
+        nw = len(t.get('widgets') or [])
+        acts += [(L(31732), 'name'), (L(31746) + ' (%s)' % (nw or L(31747)), 'widgets'), (L(31733), 'del')]
         names = [a[1] for a in acts]
         n = DLG.select('%s  ·  %d / %d' % (t['label'], pos + 1, len(items)), [a[0] for a in acts],
                        preselect=names.index(last) if last in names else 0)
@@ -219,6 +428,9 @@ def edit_tile(items, pos):
             if not name:
                 continue
             t['label'] = name
+        elif last == 'widgets':
+            edit_widgets(items, pos)
+            continue
         else:
             if len(items) == 1:
                 DLG.ok(L(31720), L(31743))
@@ -249,9 +461,7 @@ def edit():
             else:
                 pos = n
         elif DLG.yesno(L(31722), L(31745)):
-            for i in range(1, SLOTS + 1):
-                for f in FIELDS:
-                    put('lm.%d.%s' % (i, f), '')
+            save([])
             for b in BUILTIN:
                 if b[4]:
                     xbmc.executebuiltin('Skin.Reset(%s)' % b[4], True)

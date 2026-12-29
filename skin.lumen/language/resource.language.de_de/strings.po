@@ -899,3 +899,67 @@ msgstr "Diese Kachel entfernen?"
 msgctxt "#31745"
 msgid "Your own order, names and tiles will be lost."
 msgstr "Deine Reihenfolge, Namen und eigenen Kacheln gehen dabei verloren."
+
+msgctxt "#31746"
+msgid "Widgets"
+msgstr "Widgets"
+
+msgctxt "#31747"
+msgid "standard"
+msgstr "Standard"
+
+msgctxt "#31748"
+msgid "Add widget"
+msgstr "Widget hinzufügen"
+
+msgctxt "#31749"
+msgid "Move up"
+msgstr "Nach oben"
+
+msgctxt "#31750"
+msgid "Move down"
+msgstr "Nach unten"
+
+msgctxt "#31751"
+msgid "Look"
+msgstr "Darstellung"
+
+msgctxt "#31752"
+msgid "Poster"
+msgstr "Hochformat (Poster)"
+
+msgctxt "#31753"
+msgid "Wide"
+msgstr "Querformat"
+
+msgctxt "#31754"
+msgid "Square"
+msgstr "Quadratisch"
+
+msgctxt "#31755"
+msgid "Remove widget"
+msgstr "Widget entfernen"
+
+msgctxt "#31756"
+msgid "Entry from an addon"
+msgstr "Eintrag aus einem Addon"
+
+msgctxt "#31757"
+msgid "Use this folder"
+msgstr "Diesen Ordner nehmen"
+
+msgctxt "#31758"
+msgid "Library"
+msgstr "Bibliothek"
+
+msgctxt "#31759"
+msgid "Back to the standard widgets"
+msgstr "Zurück zu den Standard-Widgets"
+
+msgctxt "#31760"
+msgid "A tile holds up to %d widgets."
+msgstr "Pro Kachel passen höchstens %d Widgets."
+
+msgctxt "#31762"
+msgid "Your own widgets replace the standard rows of this tile."
+msgstr "Eigene Widgets ersetzen die Standard-Reihen dieser Kachel."
